@@ -1,0 +1,1682 @@
+{
+  "dataset": "cicids2017",
+  "dataset_version": "CICIDS2017 (MachineLearningCSV)",
+  "classification_mode": "multiclass",
+  "sample_mode": "stratified_sample_10pct",
+  "ig_top_k": 25,
+  "ig_selected_features": [
+    "Init_Win_bytes_backward",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Max Packet Length",
+    "Average Packet Size",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "Packet Length Mean",
+    "Bwd Header Length",
+    "Fwd Header Length",
+    "Fwd Packet Length Max",
+    "Flow IAT Max",
+    "Fwd IAT Mean",
+    "Bwd Packet Length Std",
+    "Fwd IAT Max",
+    "Fwd Packets/s",
+    "Flow Packets/s",
+    "Bwd Packet Length Min",
+    "Fwd IAT Total",
+    "Flow Duration",
+    "Flow Bytes/s"
+  ],
+  "pca_n_components": 10,
+  "pca_explained_variance_pct": 95.0203,
+  "split_sizes": {
+    "train": 189708,
+    "val": 42539,
+    "test": 42540
+  },
+  "models": [
+    {
+      "model_id": "cicids2017_multiclass_standard_knn",
+      "model_name": "Standard KNN",
+      "mlflow_run_id": "7c6dbe98d15c4e04abd1b6dcf9606d29",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k": 5,
+        "metric": "manhattan",
+        "weight_mode": "uniform",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.977597,
+      "validation_macro_f1": 0.77677,
+      "test_metrics": {
+        "accuracy": 0.977104,
+        "precision_macro": 0.856526,
+        "precision_weighted": 0.977092,
+        "recall_macro": 0.687172,
+        "recall_weighted": 0.977104,
+        "macro_f1": 0.737355,
+        "weighted_f1": 0.976952,
+        "roc_auc_macro": 0.925183,
+        "roc_auc_weighted": 0.992901,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.8,
+            "recall": 0.592593,
+            "f1": 0.680851,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.961722,
+            "recall": 0.855319,
+            "f1": 0.905405,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.982146,
+            "recall": 0.951931,
+            "f1": 0.966803,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.984076,
+            "recall": 0.98777,
+            "f1": 0.98592,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 1.0,
+            "recall": 0.285714,
+            "f1": 0.444444,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.878848,
+            "recall": 0.918129,
+            "f1": 0.898059,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.388889,
+            "recall": 0.21875,
+            "f1": 0.28,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            32,
+            0,
+            0,
+            20,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            201,
+            0,
+            34,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5446,
+            275,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            7,
+            90,
+            33680,
+            0,
+            301,
+            11
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            189,
+            0,
+            2198,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            23,
+            0,
+            0,
+            7
+          ]
+        ],
+        "fit_seconds": 0.1227,
+        "predict_seconds": 1.4371,
+        "model_size_bytes": 60766015
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_euclidean_knn",
+      "model_name": "Euclidean KNN",
+      "mlflow_run_id": "b92d60819e9c43098ad03774610ef8d0",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k": 5,
+        "metric": "euclidean",
+        "weight_mode": "uniform",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.977338,
+      "validation_macro_f1": 0.77261,
+      "test_metrics": {
+        "accuracy": 0.976728,
+        "precision_macro": 0.855038,
+        "precision_weighted": 0.976776,
+        "recall_macro": 0.684485,
+        "recall_weighted": 0.976728,
+        "macro_f1": 0.73513,
+        "weighted_f1": 0.976596,
+        "roc_auc_macro": 0.92383,
+        "roc_auc_weighted": 0.992742,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.815789,
+            "recall": 0.574074,
+            "f1": 0.673913,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.961722,
+            "recall": 0.855319,
+            "f1": 0.905405,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.981972,
+            "recall": 0.952106,
+            "f1": 0.966809,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.984097,
+            "recall": 0.987301,
+            "f1": 0.985697,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 1.0,
+            "recall": 0.285714,
+            "f1": 0.444444,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.873262,
+            "recall": 0.918129,
+            "f1": 0.895133,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.368421,
+            "recall": 0.21875,
+            "f1": 0.27451,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            31,
+            0,
+            0,
+            20,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            201,
+            0,
+            34,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5447,
+            274,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            7,
+            91,
+            33664,
+            0,
+            316,
+            12
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            189,
+            0,
+            2198,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            23,
+            0,
+            0,
+            7
+          ]
+        ],
+        "fit_seconds": 0.1242,
+        "predict_seconds": 1.3854,
+        "model_size_bytes": 60766038
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_feature_weighted_knn",
+      "model_name": "Feature-Weighted KNN",
+      "mlflow_run_id": "9a7e91ef7b5141a99cb1c479c54fc61c",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k": 5,
+        "metric": "weighted_euclidean",
+        "weight_mode": "variance",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.977127,
+      "validation_macro_f1": 0.783289,
+      "test_metrics": {
+        "accuracy": 0.976681,
+        "precision_macro": 0.845059,
+        "precision_weighted": 0.976699,
+        "recall_macro": 0.677605,
+        "recall_weighted": 0.976681,
+        "macro_f1": 0.727497,
+        "weighted_f1": 0.976539,
+        "roc_auc_macro": 0.92649,
+        "roc_auc_weighted": 0.992861,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.805556,
+            "recall": 0.537037,
+            "f1": 0.644444,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.961165,
+            "recall": 0.842553,
+            "f1": 0.897959,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.979823,
+            "recall": 0.950708,
+            "f1": 0.965046,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.983927,
+            "recall": 0.987418,
+            "f1": 0.985669,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 1.0,
+            "recall": 0.285714,
+            "f1": 0.444444,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.880591,
+            "recall": 0.921053,
+            "f1": 0.900367,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.304348,
+            "recall": 0.21875,
+            "f1": 0.254545,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            29,
+            0,
+            0,
+            22,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            198,
+            0,
+            37,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5439,
+            282,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            7,
+            103,
+            33668,
+            0,
+            296,
+            16
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            182,
+            0,
+            2205,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            23,
+            0,
+            0,
+            7
+          ]
+        ],
+        "fit_seconds": 0.1252,
+        "predict_seconds": 1.406,
+        "model_size_bytes": 60866580
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_adaptive_k_knn",
+      "model_name": "Adaptive-K KNN",
+      "mlflow_run_id": "768c6da1aaf64d279e0a8439af059659",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k_min": 3,
+        "k_max_cap": 51,
+        "tie_break": "smallest",
+        "metric": "euclidean",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.971109,
+      "validation_macro_f1": 0.766368,
+      "test_metrics": {
+        "accuracy": 0.970921,
+        "precision_macro": 0.886484,
+        "precision_weighted": 0.971082,
+        "recall_macro": 0.671866,
+        "recall_weighted": 0.970921,
+        "macro_f1": 0.73143,
+        "weighted_f1": 0.97054,
+        "roc_auc_macro": 0.918741,
+        "roc_auc_weighted": 0.990339,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.815789,
+            "recall": 0.574074,
+            "f1": 0.673913,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.956098,
+            "recall": 0.834043,
+            "f1": 0.890909,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.981936,
+            "recall": 0.902639,
+            "f1": 0.940619,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.976709,
+            "recall": 0.987594,
+            "f1": 0.982122,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 1.0,
+            "recall": 0.285714,
+            "f1": 0.444444,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.874853,
+            "recall": 0.931495,
+            "f1": 0.902286,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.6,
+            "recall": 0.1875,
+            "f1": 0.285714,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            31,
+            0,
+            0,
+            21,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            196,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5164,
+            557,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            8,
+            87,
+            33674,
+            0,
+            317,
+            4
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            158,
+            0,
+            2230,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            24,
+            0,
+            0,
+            6
+          ]
+        ],
+        "fit_seconds": 0.1241,
+        "predict_seconds": 22.9262,
+        "model_size_bytes": 60774669
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_improved_knn_pca",
+      "model_name": "Improved KNN (PCA)",
+      "mlflow_run_id": "6007e552c0b944b491bfbc0954c0a5de",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k_min": 3,
+        "k_max_cap": 51,
+        "tie_break": "smallest",
+        "weight_mode": "variance",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.973601,
+      "validation_macro_f1": 0.796282,
+      "test_metrics": {
+        "accuracy": 0.973484,
+        "precision_macro": 0.877979,
+        "precision_weighted": 0.973558,
+        "recall_macro": 0.704214,
+        "recall_weighted": 0.973484,
+        "macro_f1": 0.75387,
+        "weighted_f1": 0.973194,
+        "roc_auc_macro": 0.915738,
+        "roc_auc_weighted": 0.99066,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.820513,
+            "recall": 0.592593,
+            "f1": 0.688172,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.978448,
+            "recall": 0.965957,
+            "f1": 0.972163,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.980388,
+            "recall": 0.908757,
+            "f1": 0.943215,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.979109,
+            "recall": 0.988298,
+            "f1": 0.983682,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 1.0,
+            "recall": 0.285714,
+            "f1": 0.444444,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.887396,
+            "recall": 0.938179,
+            "f1": 0.912081,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.333333,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            32,
+            0,
+            0,
+            20,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            227,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5199,
+            522,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            4,
+            97,
+            33698,
+            0,
+            283,
+            8
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            143,
+            0,
+            2246,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            22,
+            0,
+            0,
+            8
+          ]
+        ],
+        "fit_seconds": 0.1249,
+        "predict_seconds": 23.0749,
+        "model_size_bytes": 60875231
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_improved_knn_ig_weighted",
+      "model_name": "Improved KNN (IG-Weighted)",
+      "mlflow_run_id": "ffa2b7d9a8744f8c853c4e2a41f293fb",
+      "use_pca": false,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k_min": 3,
+        "k_max_cap": 51,
+        "tie_break": "smallest",
+        "weight_mode": "ig",
+        "space": "ig_selected_scaled"
+      },
+      "validation_accuracy": 0.982769,
+      "validation_macro_f1": 0.845087,
+      "test_metrics": {
+        "accuracy": 0.981993,
+        "precision_macro": 0.793695,
+        "precision_weighted": 0.982046,
+        "recall_macro": 0.728491,
+        "recall_weighted": 0.981993,
+        "macro_f1": 0.754754,
+        "weighted_f1": 0.981921,
+        "roc_auc_macro": 0.923985,
+        "roc_auc_weighted": 0.991634,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.809524,
+            "recall": 0.62963,
+            "f1": 0.708333,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.974684,
+            "recall": 0.982979,
+            "f1": 0.978814,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.984935,
+            "recall": 0.959972,
+            "f1": 0.972294,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.98837,
+            "recall": 0.989501,
+            "f1": 0.988935,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.893592,
+            "recall": 0.943609,
+            "f1": 0.91792,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.904762,
+            "recall": 0.59375,
+            "f1": 0.716981,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            18,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            231,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5492,
+            229,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            5,
+            76,
+            33739,
+            0,
+            267,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            129,
+            0,
+            2259,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            11,
+            0,
+            0,
+            19
+          ]
+        ],
+        "fit_seconds": 0.0892,
+        "predict_seconds": 32.1734,
+        "model_size_bytes": 51782657
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_decision_tree",
+      "model_name": "Decision Tree",
+      "mlflow_run_id": "878e9338ddc7406dbb27b1f60d7a15ca",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "max_depth": 20,
+        "min_samples_split": 5,
+        "random_state": 42,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.988105,
+      "validation_macro_f1": 0.802862,
+      "test_metrics": {
+        "accuracy": 0.987259,
+        "precision_macro": 0.768474,
+        "precision_weighted": 0.987028,
+        "recall_macro": 0.721737,
+        "recall_weighted": 0.987259,
+        "macro_f1": 0.741103,
+        "weighted_f1": 0.9871,
+        "roc_auc_macro": 0.901433,
+        "roc_auc_weighted": 0.990267,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.68,
+            "recall": 0.62963,
+            "f1": 0.653846,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.957265,
+            "recall": 0.953191,
+            "f1": 0.955224,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.983495,
+            "recall": 0.958224,
+            "f1": 0.970695,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.990301,
+            "recall": 0.994193,
+            "f1": 0.992243,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 0.4,
+            "recall": 0.285714,
+            "f1": 0.333333,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.968261,
+            "recall": 0.981203,
+            "f1": 0.974689,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.4,
+            "recall": 0.25,
+            "f1": 0.307692,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            20,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            224,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5482,
+            235,
+            0,
+            3,
+            1
+          ],
+          [
+            16,
+            9,
+            86,
+            33899,
+            3,
+            73,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            40,
+            0,
+            2349,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            22,
+            0,
+            0,
+            8
+          ]
+        ],
+        "fit_seconds": 2.5273,
+        "predict_seconds": 0.0056,
+        "model_size_bytes": 233315
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_random_forest",
+      "model_name": "Random Forest",
+      "mlflow_run_id": "91f8756c7f304461b8525e3b1c90650c",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 24,
+        "min_samples_split": 4,
+        "n_jobs": -1,
+        "random_state": 42,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.984085,
+      "validation_macro_f1": 0.811851,
+      "test_metrics": {
+        "accuracy": 0.983592,
+        "precision_macro": 0.928544,
+        "precision_weighted": 0.983541,
+        "recall_macro": 0.711415,
+        "recall_weighted": 0.983592,
+        "macro_f1": 0.764306,
+        "weighted_f1": 0.983185,
+        "roc_auc_macro": 0.959946,
+        "roc_auc_weighted": 0.998686,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.911765,
+            "recall": 0.574074,
+            "f1": 0.704545,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.982609,
+            "recall": 0.961702,
+            "f1": 0.972043,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.989937,
+            "recall": 0.911379,
+            "f1": 0.949035,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.982969,
+            "recall": 0.997009,
+            "f1": 0.989939,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 1.0,
+            "recall": 0.142857,
+            "f1": 0.25,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.982529,
+            "recall": 0.986633,
+            "f1": 0.984577,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.65,
+            "recall": 0.40625,
+            "f1": 0.5,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            31,
+            0,
+            0,
+            23,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            226,
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5214,
+            507,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            47,
+            33995,
+            0,
+            42,
+            7
+          ],
+          [
+            0,
+            0,
+            1,
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            28,
+            0,
+            2362,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            17,
+            0,
+            0,
+            13
+          ]
+        ],
+        "fit_seconds": 10.7934,
+        "predict_seconds": 0.1111,
+        "model_size_bytes": 7682931
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_svm",
+      "model_name": "SVM",
+      "mlflow_run_id": "9cf2e492f5e44b1c9588ab5a6a092278",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "svm_mode": "rbf_nystroem",
+        "nystroem_components": 300,
+        "C": 1.0,
+        "calibrated_cv": 3,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.926514,
+      "validation_macro_f1": 0.432974,
+      "test_metrics": {
+        "accuracy": 0.925247,
+        "precision_macro": 0.511483,
+        "precision_weighted": 0.92383,
+        "recall_macro": 0.386052,
+        "recall_weighted": 0.925247,
+        "macro_f1": 0.415507,
+        "weighted_f1": 0.921277,
+        "roc_auc_macro": 0.949912,
+        "roc_auc_weighted": 0.977737,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.965517,
+            "recall": 0.238298,
+            "f1": 0.382253,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.944979,
+            "recall": 0.738507,
+            "f1": 0.829082,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.935839,
+            "recall": 0.976186,
+            "f1": 0.955587,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.734043,
+            "recall": 0.749373,
+            "f1": 0.741629,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            35,
+            0,
+            19,
+            0
+          ],
+          [
+            0,
+            56,
+            56,
+            123,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4225,
+            1487,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            2,
+            188,
+            33285,
+            0,
+            622,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            599,
+            0,
+            1794,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            31,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fit_seconds": 239.9287,
+        "predict_seconds": 0.2737,
+        "model_size_bytes": 942341
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_naive_bayes",
+      "model_name": "Naive Bayes",
+      "mlflow_run_id": "cb09e7f18cf447d082c64377e39c953b",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "var_smoothing": 1e-09,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.300806,
+      "validation_macro_f1": 0.204969,
+      "test_metrics": {
+        "accuracy": 0.298449,
+        "precision_macro": 0.243106,
+        "precision_weighted": 0.812335,
+        "recall_macro": 0.465501,
+        "recall_weighted": 0.298449,
+        "macro_f1": 0.195563,
+        "weighted_f1": 0.3448,
+        "roc_auc_macro": 0.794757,
+        "roc_auc_weighted": 0.852119,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.000282,
+            "recall": 0.055556,
+            "f1": 0.000562,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.081042,
+            "recall": 0.476596,
+            "f1": 0.138528,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.511268,
+            "recall": 0.658277,
+            "f1": 0.575533,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.916288,
+            "recall": 0.189401,
+            "f1": 0.313914,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.15404,
+            "recall": 0.972431,
+            "f1": 0.265951,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.038822,
+            "recall": 0.90625,
+            "f1": 0.074454,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            1,
+            0,
+            0,
+            50,
+            0
+          ],
+          [
+            5,
+            112,
+            0,
+            10,
+            0,
+            108,
+            0
+          ],
+          [
+            159,
+            324,
+            3766,
+            566,
+            0,
+            901,
+            5
+          ],
+          [
+            10429,
+            946,
+            3591,
+            6458,
+            259,
+            11723,
+            691
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            0,
+            2,
+            0
+          ],
+          [
+            29,
+            0,
+            5,
+            10,
+            0,
+            2328,
+            22
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            29
+          ]
+        ],
+        "fit_seconds": 0.077,
+        "predict_seconds": 0.0221,
+        "model_size_bytes": 166617
+      }
+    },
+    {
+      "model_id": "cicids2017_multiclass_mlp",
+      "model_name": "MLP",
+      "mlflow_run_id": "4c4615c9246d44c1b9aa1c18ac71e718",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "activation": "relu",
+        "max_iter": 60,
+        "early_stopping": true,
+        "validation_fraction": 0.1,
+        "batch_size": "auto",
+        "random_state": 42,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.95738,
+      "validation_macro_f1": 0.65443,
+      "test_metrics": {
+        "accuracy": 0.955994,
+        "precision_macro": 0.668033,
+        "precision_weighted": 0.955847,
+        "recall_macro": 0.521291,
+        "recall_weighted": 0.955994,
+        "macro_f1": 0.565268,
+        "weighted_f1": 0.953986,
+        "roc_auc_macro": 0.981293,
+        "roc_auc_weighted": 0.993617,
+        "roc_auc_note": null,
+        "labels": [
+          "Botnet",
+          "Brute Force",
+          "DoS/DDoS",
+          "Normal Traffic",
+          "Other Attack",
+          "Port Scanning",
+          "Web Attack"
+        ],
+        "per_class": {
+          "Botnet": {
+            "precision": 0.875,
+            "recall": 0.259259,
+            "f1": 0.4,
+            "support": 54
+          },
+          "Brute Force": {
+            "precision": 0.975309,
+            "recall": 0.67234,
+            "f1": 0.79597,
+            "support": 235
+          },
+          "DoS/DDoS": {
+            "precision": 0.979684,
+            "recall": 0.792344,
+            "f1": 0.876111,
+            "support": 5721
+          },
+          "Normal Traffic": {
+            "precision": 0.957658,
+            "recall": 0.989002,
+            "f1": 0.973077,
+            "support": 34097
+          },
+          "Other Attack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "Port Scanning": {
+            "precision": 0.88858,
+            "recall": 0.93609,
+            "f1": 0.911717,
+            "support": 2394
+          },
+          "Web Attack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            14,
+            0,
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            158,
+            0,
+            77,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            4533,
+            1186,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            90,
+            33722,
+            0,
+            281,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            150,
+            0,
+            2241,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            31,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fit_seconds": 16.6163,
+        "predict_seconds": 0.0393,
+        "model_size_bytes": 402638
+      }
+    }
+  ]
+}

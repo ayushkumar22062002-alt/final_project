@@ -1,0 +1,235 @@
+{
+  "top_k": 23,
+  "selected_features": [
+    "service",
+    "src_bytes",
+    "flag",
+    "dst_host_diff_srv_rate",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "count",
+    "srv_serror_rate",
+    "same_srv_rate",
+    "dst_bytes",
+    "dst_host_serror_rate",
+    "logged_in",
+    "serror_rate",
+    "diff_srv_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_count",
+    "srv_diff_host_rate",
+    "srv_count",
+    "protocol_type",
+    "dst_host_srv_rerror_rate",
+    "rerror_rate"
+  ],
+  "rankings": [
+    {
+      "rank": 1,
+      "feature": "service",
+      "information_gain": 0.859123
+    },
+    {
+      "rank": 2,
+      "feature": "src_bytes",
+      "information_gain": 0.76166
+    },
+    {
+      "rank": 3,
+      "feature": "flag",
+      "information_gain": 0.707163
+    },
+    {
+      "rank": 4,
+      "feature": "dst_host_diff_srv_rate",
+      "information_gain": 0.595717
+    },
+    {
+      "rank": 5,
+      "feature": "dst_host_srv_count",
+      "information_gain": 0.546526
+    },
+    {
+      "rank": 6,
+      "feature": "dst_host_same_srv_rate",
+      "information_gain": 0.546112
+    },
+    {
+      "rank": 7,
+      "feature": "count",
+      "information_gain": 0.544643
+    },
+    {
+      "rank": 8,
+      "feature": "srv_serror_rate",
+      "information_gain": 0.510973
+    },
+    {
+      "rank": 9,
+      "feature": "same_srv_rate",
+      "information_gain": 0.474959
+    },
+    {
+      "rank": 10,
+      "feature": "dst_bytes",
+      "information_gain": 0.47141
+    },
+    {
+      "rank": 11,
+      "feature": "dst_host_serror_rate",
+      "information_gain": 0.44435
+    },
+    {
+      "rank": 12,
+      "feature": "logged_in",
+      "information_gain": 0.442441
+    },
+    {
+      "rank": 13,
+      "feature": "serror_rate",
+      "information_gain": 0.430251
+    },
+    {
+      "rank": 14,
+      "feature": "diff_srv_rate",
+      "information_gain": 0.424237
+    },
+    {
+      "rank": 15,
+      "feature": "dst_host_srv_serror_rate",
+      "information_gain": 0.364368
+    },
+    {
+      "rank": 16,
+      "feature": "dst_host_same_src_port_rate",
+      "information_gain": 0.314845
+    },
+    {
+      "rank": 17,
+      "feature": "dst_host_srv_diff_host_rate",
+      "information_gain": 0.287092
+    },
+    {
+      "rank": 18,
+      "feature": "dst_host_count",
+      "information_gain": 0.266308
+    },
+    {
+      "rank": 19,
+      "feature": "srv_diff_host_rate",
+      "information_gain": 0.159754
+    },
+    {
+      "rank": 20,
+      "feature": "srv_count",
+      "information_gain": 0.140753
+    },
+    {
+      "rank": 21,
+      "feature": "protocol_type",
+      "information_gain": 0.118761
+    },
+    {
+      "rank": 22,
+      "feature": "dst_host_srv_rerror_rate",
+      "information_gain": 0.091803
+    },
+    {
+      "rank": 23,
+      "feature": "rerror_rate",
+      "information_gain": 0.087656
+    },
+    {
+      "rank": 24,
+      "feature": "srv_rerror_rate",
+      "information_gain": 0.077993
+    },
+    {
+      "rank": 25,
+      "feature": "dst_host_rerror_rate",
+      "information_gain": 0.047343
+    },
+    {
+      "rank": 26,
+      "feature": "duration",
+      "information_gain": 0.025594
+    },
+    {
+      "rank": 27,
+      "feature": "is_guest_login",
+      "information_gain": 0.016308
+    },
+    {
+      "rank": 28,
+      "feature": "hot",
+      "information_gain": 0.015106
+    },
+    {
+      "rank": 29,
+      "feature": "wrong_fragment",
+      "information_gain": 0.012906
+    },
+    {
+      "rank": 30,
+      "feature": "num_access_files",
+      "information_gain": 0.002603
+    },
+    {
+      "rank": 31,
+      "feature": "root_shell",
+      "information_gain": 0.002587
+    },
+    {
+      "rank": 32,
+      "feature": "num_failed_logins",
+      "information_gain": 0.002585
+    },
+    {
+      "rank": 33,
+      "feature": "num_shells",
+      "information_gain": 0.000698
+    },
+    {
+      "rank": 34,
+      "feature": "su_attempted",
+      "information_gain": 0.00057
+    },
+    {
+      "rank": 35,
+      "feature": "num_file_creations",
+      "information_gain": 0.000546
+    },
+    {
+      "rank": 36,
+      "feature": "urgent",
+      "information_gain": 0.000199
+    },
+    {
+      "rank": 37,
+      "feature": "num_root",
+      "information_gain": 0.00011
+    },
+    {
+      "rank": 38,
+      "feature": "num_compromised",
+      "information_gain": 9.3e-05
+    },
+    {
+      "rank": 39,
+      "feature": "land",
+      "information_gain": 6.7e-05
+    },
+    {
+      "rank": 40,
+      "feature": "is_host_login",
+      "information_gain": 8e-06
+    },
+    {
+      "rank": 41,
+      "feature": "num_outbound_cmds",
+      "information_gain": 0.0
+    }
+  ]
+}

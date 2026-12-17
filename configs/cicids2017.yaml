@@ -1,0 +1,87 @@
+dataset:
+  name: cicids2017
+  version: "CICIDS2017 (MachineLearningCSV)"
+  raw_dir: data/raw/cicids2017
+  processed_dir: data/processed/cicids2017
+  archive_name: MachineLearningCSV.zip
+  # Official UNB CICIDS2017 page: https://www.unb.ca/cic/datasets/ids-2017.html
+  # Public unauthenticated Parquet mirror of the unmodified 2,830,743-row MachineLearningCSV.zip
+  parquet_base_urls:
+    - https://huggingface.co/datasets/sonnh-tech1/cic-ids-2017/resolve/main/raw
+  expected_parquet_files:
+    - train-00000-of-00004.parquet
+    - train-00001-of-00004.parquet
+    - train-00002-of-00004.parquet
+    - train-00003-of-00004.parquet
+  sources:
+    MachineLearningCSV.zip:
+      - http://cicresearch.ca/CICDataset/CIC-IDS-2017/Dataset/CIC-IDS-2017/CSVs/MachineLearningCSV.zip
+  expected_csv_files:
+    - Monday-WorkingHours.pcap_ISCX.csv
+    - Tuesday-WorkingHours.pcap_ISCX.csv
+    - Wednesday-workingHours.pcap_ISCX.csv
+    - Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+    - Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+    - Friday-WorkingHours-Morning.pcap_ISCX.csv
+    - Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+    - Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+
+classification:
+  modes:
+    - binary
+    - multiclass
+  normal_label: Normal Traffic
+  multiclass_classes:
+    - Normal Traffic
+    - DoS/DDoS
+    - Port Scanning
+    - Brute Force
+    - Web Attack
+    - Botnet
+    - Other Attack # Infiltration / Heartbleed preserved transparently rather than silently dropped
+
+splitting:
+  train_size: 0.70
+  val_size: 0.15
+  test_size: 0.15
+  random_seed: 42
+  stratify: true
+
+sampling:
+  # Distinguish clearly between sampled runs (for fast KNN iteration) and full-dataset evaluation
+  enabled: true
+  sample_fraction: 0.10
+  max_rows_per_file: null
+  min_samples_per_rare_class: 100
+  chunk_size: 100000
+
+preprocessing:
+  scaler: standard
+  drop_train_duplicates: true
+  handle_inf_as_nan: true
+  imputation_strategy: median
+
+feature_selection:
+  method: information_gain
+  top_k: 25
+  n_bins: 10
+  discretization_strategy: quantile
+
+pca:
+  variance_threshold: 0.95
+  n_components: null
+
+knn:
+  k_fixed: 5
+  k_min: 3
+  k_max: null
+  k_max_cap: 51
+  adaptive_tie_break: smallest
+  distance_metric: euclidean
+  weight_mode: ig
+  use_pca: true
+  chunk_size: 1024
+
+tracking:
+  experiment_name: nids-cicids2017
+  tracking_uri: mlruns

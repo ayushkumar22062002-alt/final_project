@@ -1,0 +1,690 @@
+{
+  "dataset": "nsl_kdd",
+  "dataset_version": "NSL-KDD (KDDTrain+ / KDDTest+)",
+  "classification_mode": "binary",
+  "sample_mode": "full",
+  "ig_top_k": 23,
+  "ig_selected_features": [
+    "service",
+    "src_bytes",
+    "flag",
+    "dst_host_srv_count",
+    "dst_bytes",
+    "dst_host_same_srv_rate",
+    "logged_in",
+    "same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "srv_serror_rate",
+    "count",
+    "dst_host_serror_rate",
+    "diff_srv_rate",
+    "serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_count",
+    "dst_host_same_src_port_rate",
+    "srv_diff_host_rate",
+    "dst_host_srv_rerror_rate",
+    "protocol_type",
+    "srv_rerror_rate",
+    "rerror_rate"
+  ],
+  "pca_n_components": 13,
+  "pca_explained_variance_pct": 95.7592,
+  "split_sizes": {
+    "train": 107063,
+    "val": 18896,
+    "test": 22544
+  },
+  "models": [
+    {
+      "model_id": "nsl_kdd_binary_standard_knn",
+      "model_name": "Standard KNN",
+      "mlflow_run_id": "fd829192bcbd472faad3aef573ae5107",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k": 5,
+        "metric": "manhattan",
+        "weight_mode": "uniform",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.991215,
+      "validation_macro_f1": 0.991176,
+      "test_metrics": {
+        "accuracy": 0.753149,
+        "precision_macro": 0.801758,
+        "precision_weighted": 0.823996,
+        "recall_macro": 0.779469,
+        "recall_weighted": 0.753149,
+        "macro_f1": 0.751474,
+        "weighted_f1": 0.748648,
+        "roc_auc_macro": 0.8172,
+        "roc_auc_weighted": 0.8172,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.962341,
+            "recall": 0.589418,
+            "f1": 0.731068,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.641174,
+            "recall": 0.969519,
+            "f1": 0.771879,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            7564,
+            5269
+          ],
+          [
+            296,
+            9415
+          ]
+        ],
+        "fit_seconds": 0.0662,
+        "predict_seconds": 1.2907,
+        "model_size_bytes": 44398349
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_euclidean_knn",
+      "model_name": "Euclidean KNN",
+      "mlflow_run_id": "dc5566d07c204b088a25583a3550ffc1",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k": 5,
+        "metric": "euclidean",
+        "weight_mode": "uniform",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.991533,
+      "validation_macro_f1": 0.991495,
+      "test_metrics": {
+        "accuracy": 0.758339,
+        "precision_macro": 0.80621,
+        "precision_weighted": 0.828443,
+        "recall_macro": 0.78444,
+        "recall_weighted": 0.758339,
+        "macro_f1": 0.756789,
+        "weighted_f1": 0.7541,
+        "roc_auc_macro": 0.820171,
+        "roc_auc_weighted": 0.820171,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.966755,
+            "recall": 0.595964,
+            "f1": 0.73737,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.645664,
+            "recall": 0.972917,
+            "f1": 0.776208,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            7648,
+            5185
+          ],
+          [
+            263,
+            9448
+          ]
+        ],
+        "fit_seconds": 0.0644,
+        "predict_seconds": 0.7486,
+        "model_size_bytes": 44398257
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_feature_weighted_knn",
+      "model_name": "Feature-Weighted KNN",
+      "mlflow_run_id": "16dae53d1e4e47aba4433c3ed9d70c3c",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k": 5,
+        "metric": "weighted_euclidean",
+        "weight_mode": "variance",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.992221,
+      "validation_macro_f1": 0.992186,
+      "test_metrics": {
+        "accuracy": 0.738955,
+        "precision_macro": 0.785612,
+        "precision_weighted": 0.807097,
+        "recall_macro": 0.764859,
+        "recall_weighted": 0.738955,
+        "macro_f1": 0.737225,
+        "weighted_f1": 0.734273,
+        "roc_auc_macro": 0.787821,
+        "roc_auc_weighted": 0.787821,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.940751,
+            "recall": 0.577807,
+            "f1": 0.715906,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.630473,
+            "recall": 0.95191,
+            "f1": 0.758544,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            7415,
+            5418
+          ],
+          [
+            467,
+            9244
+          ]
+        ],
+        "fit_seconds": 0.0669,
+        "predict_seconds": 0.7577,
+        "model_size_bytes": 44428219
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_adaptive_k_knn",
+      "model_name": "Adaptive-K KNN",
+      "mlflow_run_id": "f6d23af197af44a59fe6aa4f11b9c6e7",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k_min": 3,
+        "k_max_cap": 51,
+        "tie_break": "smallest",
+        "metric": "euclidean",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.991797,
+      "validation_macro_f1": 0.99176,
+      "test_metrics": {
+        "accuracy": 0.760468,
+        "precision_macro": 0.807664,
+        "precision_weighted": 0.829821,
+        "recall_macro": 0.786386,
+        "recall_weighted": 0.760468,
+        "macro_f1": 0.758993,
+        "weighted_f1": 0.756381,
+        "roc_auc_macro": 0.812113,
+        "roc_auc_weighted": 0.812113,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.967661,
+            "recall": 0.599236,
+            "f1": 0.740135,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.647667,
+            "recall": 0.973535,
+            "f1": 0.777851,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            7690,
+            5143
+          ],
+          [
+            257,
+            9454
+          ]
+        ],
+        "fit_seconds": 0.0639,
+        "predict_seconds": 12.6968,
+        "model_size_bytes": 44402982
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_improved_knn_pca",
+      "model_name": "Improved KNN (PCA)",
+      "mlflow_run_id": "0b89d58939d64fb1bb04901d09e0941f",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k_min": 3,
+        "k_max_cap": 51,
+        "tie_break": "smallest",
+        "weight_mode": "variance",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.99312,
+      "validation_macro_f1": 0.993089,
+      "test_metrics": {
+        "accuracy": 0.740241,
+        "precision_macro": 0.786673,
+        "precision_weighted": 0.808149,
+        "recall_macro": 0.766076,
+        "recall_weighted": 0.740241,
+        "macro_f1": 0.738549,
+        "weighted_f1": 0.735635,
+        "roc_auc_macro": 0.780342,
+        "roc_auc_weighted": 0.780342,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.94175,
+            "recall": 0.579522,
+            "f1": 0.717511,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.631597,
+            "recall": 0.952631,
+            "f1": 0.759586,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            7437,
+            5396
+          ],
+          [
+            460,
+            9251
+          ]
+        ],
+        "fit_seconds": 0.065,
+        "predict_seconds": 12.378,
+        "model_size_bytes": 44432415
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_improved_knn_ig_weighted",
+      "model_name": "Improved KNN (IG-Weighted)",
+      "mlflow_run_id": "df971d307ad3472890262be66bc8a202",
+      "use_pca": false,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k_min": 3,
+        "k_max_cap": 51,
+        "tie_break": "smallest",
+        "weight_mode": "ig",
+        "space": "ig_selected_scaled"
+      },
+      "validation_accuracy": 0.994126,
+      "validation_macro_f1": 0.994099,
+      "test_metrics": {
+        "accuracy": 0.7783,
+        "precision_macro": 0.812403,
+        "precision_weighted": 0.832275,
+        "recall_macro": 0.80052,
+        "recall_weighted": 0.7783,
+        "macro_f1": 0.777754,
+        "weighted_f1": 0.776227,
+        "roc_auc_macro": 0.825534,
+        "roc_auc_weighted": 0.825534,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.955894,
+            "recall": 0.640069,
+            "f1": 0.766732,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.668913,
+            "recall": 0.960972,
+            "f1": 0.788775,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            8214,
+            4619
+          ],
+          [
+            379,
+            9332
+          ]
+        ],
+        "fit_seconds": 0.0607,
+        "predict_seconds": 20.1205,
+        "model_size_bytes": 19016436
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_decision_tree",
+      "model_name": "Decision Tree",
+      "mlflow_run_id": "e976a688cbf948c6ba8f816682e9d720",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "max_depth": 20,
+        "min_samples_split": 5,
+        "random_state": 42,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.992856,
+      "validation_macro_f1": 0.992822,
+      "test_metrics": {
+        "accuracy": 0.781627,
+        "precision_macro": 0.807709,
+        "precision_weighted": 0.825804,
+        "recall_macro": 0.801225,
+        "recall_weighted": 0.781627,
+        "macro_f1": 0.781423,
+        "weighted_f1": 0.780498,
+        "roc_auc_macro": 0.847709,
+        "roc_auc_weighted": 0.847709,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.938373,
+            "recall": 0.659705,
+            "f1": 0.774743,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.677045,
+            "recall": 0.942745,
+            "f1": 0.788103,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            8466,
+            4367
+          ],
+          [
+            556,
+            9155
+          ]
+        ],
+        "fit_seconds": 1.7252,
+        "predict_seconds": 0.0028,
+        "model_size_bytes": 250859
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_random_forest",
+      "model_name": "Random Forest",
+      "mlflow_run_id": "a2af6a8c81a143a49e21ffc79714e6e9",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 24,
+        "min_samples_split": 4,
+        "n_jobs": -1,
+        "random_state": 42,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.99492,
+      "validation_macro_f1": 0.994895,
+      "test_metrics": {
+        "accuracy": 0.743834,
+        "precision_macro": 0.785391,
+        "precision_weighted": 0.80601,
+        "recall_macro": 0.768305,
+        "recall_weighted": 0.743834,
+        "macro_f1": 0.742562,
+        "weighted_f1": 0.740055,
+        "roc_auc_macro": 0.91246,
+        "roc_auc_weighted": 0.91246,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.934285,
+            "recall": 0.5916,
+            "f1": 0.724462,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.636496,
+            "recall": 0.945011,
+            "f1": 0.760661,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            7592,
+            5241
+          ],
+          [
+            534,
+            9177
+          ]
+        ],
+        "fit_seconds": 4.872,
+        "predict_seconds": 0.051,
+        "model_size_bytes": 3500915
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_svm",
+      "model_name": "SVM",
+      "mlflow_run_id": "b65adaef030947e5bff88bfd7eda664c",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "svm_mode": "rbf_nystroem",
+        "nystroem_components": 300,
+        "C": 1.0,
+        "calibrated_cv": 3,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.979202,
+      "validation_macro_f1": 0.97909,
+      "test_metrics": {
+        "accuracy": 0.756964,
+        "precision_macro": 0.804237,
+        "precision_weighted": 0.826318,
+        "recall_macro": 0.782919,
+        "recall_weighted": 0.756964,
+        "macro_f1": 0.755438,
+        "weighted_f1": 0.752762,
+        "roc_auc_macro": 0.851152,
+        "roc_auc_weighted": 0.851152,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.963682,
+            "recall": 0.595496,
+            "f1": 0.736117,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.644793,
+            "recall": 0.970343,
+            "f1": 0.774758,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            7642,
+            5191
+          ],
+          [
+            288,
+            9423
+          ]
+        ],
+        "fit_seconds": 12.4635,
+        "predict_seconds": 0.1395,
+        "model_size_bytes": 957487
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_naive_bayes",
+      "model_name": "Naive Bayes",
+      "mlflow_run_id": "6e5958a8ad894c4bb3414b69d2226222",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "var_smoothing": 1e-09,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.923317,
+      "validation_macro_f1": 0.922484,
+      "test_metrics": {
+        "accuracy": 0.742016,
+        "precision_macro": 0.80001,
+        "precision_weighted": 0.823689,
+        "recall_macro": 0.770691,
+        "recall_weighted": 0.742016,
+        "macro_f1": 0.739392,
+        "weighted_f1": 0.735771,
+        "roc_auc_macro": 0.893779,
+        "roc_auc_weighted": 0.893779,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.971003,
+            "recall": 0.563625,
+            "f1": 0.713243,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.629016,
+            "recall": 0.977757,
+            "f1": 0.765541,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            7233,
+            5600
+          ],
+          [
+            216,
+            9495
+          ]
+        ],
+        "fit_seconds": 0.0298,
+        "predict_seconds": 0.0057,
+        "model_size_bytes": 220811
+      }
+    },
+    {
+      "model_id": "nsl_kdd_binary_mlp",
+      "model_name": "MLP",
+      "mlflow_run_id": "22b925ec28404be3a3f4f28a560ed78e",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "activation": "relu",
+        "max_iter": 60,
+        "early_stopping": true,
+        "validation_fraction": 0.1,
+        "batch_size": "auto",
+        "random_state": 42,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.991003,
+      "validation_macro_f1": 0.990959,
+      "test_metrics": {
+        "accuracy": 0.748758,
+        "precision_macro": 0.802708,
+        "precision_weighted": 0.825838,
+        "recall_macro": 0.776425,
+        "recall_weighted": 0.748758,
+        "macro_f1": 0.746601,
+        "weighted_f1": 0.743363,
+        "roc_auc_macro": 0.873963,
+        "roc_auc_weighted": 0.873963,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.969729,
+            "recall": 0.576638,
+            "f1": 0.723221,
+            "support": 12833
+          },
+          "Normal": {
+            "precision": 0.635687,
+            "recall": 0.976213,
+            "f1": 0.769981,
+            "support": 9711
+          }
+        },
+        "confusion_matrix": [
+          [
+            7400,
+            5433
+          ],
+          [
+            231,
+            9480
+          ]
+        ],
+        "fit_seconds": 6.3733,
+        "predict_seconds": 0.0179,
+        "model_size_bytes": 458759
+      }
+    }
+  ]
+}

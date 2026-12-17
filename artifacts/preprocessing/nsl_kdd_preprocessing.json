@@ -1,0 +1,227 @@
+{
+  "dataset": "NSL-KDD",
+  "feature_groups": {
+    "basic": 9,
+    "content": 13,
+    "temporal": 9,
+    "host": 10
+  },
+  "constant_columns_in_train": [
+    "num_outbound_cmds"
+  ],
+  "train_duplicates_removed": 13,
+  "split_shapes": {
+    "train": [
+      107064,
+      122
+    ],
+    "val": [
+      18896,
+      122
+    ],
+    "test": [
+      22544,
+      122
+    ]
+  },
+  "nan_after_transform": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "class_distribution": {
+    "train": {
+      "Normal": {
+        "count": 57239,
+        "percentage": 53.4624
+      },
+      "DoS": {
+        "count": 39035,
+        "percentage": 36.4595
+      },
+      "Probe": {
+        "count": 9900,
+        "percentage": 9.2468
+      },
+      "R2L": {
+        "count": 846,
+        "percentage": 0.7902
+      },
+      "U2R": {
+        "count": 44,
+        "percentage": 0.0411
+      }
+    },
+    "val": {
+      "Normal": {
+        "count": 10102,
+        "percentage": 53.461
+      },
+      "DoS": {
+        "count": 6889,
+        "percentage": 36.4575
+      },
+      "Probe": {
+        "count": 1748,
+        "percentage": 9.2506
+      },
+      "R2L": {
+        "count": 149,
+        "percentage": 0.7885
+      },
+      "U2R": {
+        "count": 8,
+        "percentage": 0.0423
+      }
+    },
+    "test": {
+      "Normal": {
+        "count": 9711,
+        "percentage": 43.0758
+      },
+      "DoS": {
+        "count": 7458,
+        "percentage": 33.082
+      },
+      "R2L": {
+        "count": 2887,
+        "percentage": 12.8061
+      },
+      "Probe": {
+        "count": 2421,
+        "percentage": 10.739
+      },
+      "U2R": {
+        "count": 67,
+        "percentage": 0.2972
+      }
+    }
+  },
+  "outlier_diagnostics_train": {
+    "method": "IQR",
+    "iqr_multiplier": 1.5,
+    "features_with_outliers": 28,
+    "top_outlier_features": [
+      {
+        "feature": "srv_diff_host_rate",
+        "outlier_count": 24099,
+        "outlier_percentage": 22.509,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      {
+        "feature": "dst_host_same_src_port_rate",
+        "outlier_count": 21249,
+        "outlier_percentage": 19.847,
+        "q1": 0.0,
+        "q3": 0.06,
+        "iqr": 0.06
+      },
+      {
+        "feature": "dst_bytes",
+        "outlier_count": 19986,
+        "outlier_percentage": 18.6673,
+        "q1": 0.0,
+        "q3": 518.0,
+        "iqr": 518.0
+      },
+      {
+        "feature": "dst_host_rerror_rate",
+        "outlier_count": 19401,
+        "outlier_percentage": 18.1209,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      {
+        "feature": "dst_host_srv_rerror_rate",
+        "outlier_count": 16487,
+        "outlier_percentage": 15.3992,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      {
+        "feature": "srv_rerror_rate",
+        "outlier_count": 13816,
+        "outlier_percentage": 12.9044,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      {
+        "feature": "rerror_rate",
+        "outlier_count": 13795,
+        "outlier_percentage": 12.8848,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      {
+        "feature": "src_bytes",
+        "outlier_count": 11748,
+        "outlier_percentage": 10.9729,
+        "q1": 0.0,
+        "q3": 275.0,
+        "iqr": 275.0
+      },
+      {
+        "feature": "srv_count",
+        "outlier_count": 10226,
+        "outlier_percentage": 9.5513,
+        "q1": 2.0,
+        "q3": 18.0,
+        "iqr": 16.0
+      },
+      {
+        "feature": "dst_host_srv_diff_host_rate",
+        "outlier_count": 9937,
+        "outlier_percentage": 9.2814,
+        "q1": 0.0,
+        "q3": 0.02,
+        "iqr": 0.02
+      },
+      {
+        "feature": "dst_host_diff_srv_rate",
+        "outlier_count": 8996,
+        "outlier_percentage": 8.4025,
+        "q1": 0.0,
+        "q3": 0.07,
+        "iqr": 0.07
+      },
+      {
+        "feature": "duration",
+        "outlier_count": 8541,
+        "outlier_percentage": 7.9775,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      {
+        "feature": "diff_srv_rate",
+        "outlier_count": 6642,
+        "outlier_percentage": 6.2038,
+        "q1": 0.0,
+        "q3": 0.06,
+        "iqr": 0.06
+      },
+      {
+        "feature": "count",
+        "outlier_count": 2684,
+        "outlier_percentage": 2.5069,
+        "q1": 2.0,
+        "q3": 143.0,
+        "iqr": 141.0
+      },
+      {
+        "feature": "hot",
+        "outlier_count": 2251,
+        "outlier_percentage": 2.1025,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      }
+    ]
+  }
+}

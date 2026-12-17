@@ -1,0 +1,692 @@
+{
+  "dataset": "cicids2017",
+  "dataset_version": "CICIDS2017 (MachineLearningCSV)",
+  "classification_mode": "binary",
+  "sample_mode": "stratified_sample_10pct",
+  "ig_top_k": 25,
+  "ig_selected_features": [
+    "Max Packet Length",
+    "Average Packet Size",
+    "Init_Win_bytes_backward",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Packet Length Mean",
+    "Destination Port",
+    "Bwd Packet Length Std",
+    "Fwd Packet Length Max",
+    "Fwd Header Length",
+    "Bwd Header Length",
+    "Flow IAT Max",
+    "Flow Bytes/s",
+    "Min Packet Length",
+    "Fwd Packet Length Min",
+    "Fwd Packets/s",
+    "Fwd IAT Mean",
+    "Fwd IAT Max",
+    "Flow Packets/s",
+    "Init_Win_bytes_forward"
+  ],
+  "pca_n_components": 10,
+  "pca_explained_variance_pct": 95.1781,
+  "split_sizes": {
+    "train": 189713,
+    "val": 42539,
+    "test": 42540
+  },
+  "models": [
+    {
+      "model_id": "cicids2017_binary_standard_knn",
+      "model_name": "Standard KNN",
+      "mlflow_run_id": "05e433d1d4da4a73a346f7b7e105e4d6",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k": 5,
+        "metric": "manhattan",
+        "weight_mode": "uniform",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.978937,
+      "validation_macro_f1": 0.966494,
+      "test_metrics": {
+        "accuracy": 0.977927,
+        "precision_macro": 0.971143,
+        "precision_weighted": 0.977777,
+        "recall_macro": 0.958873,
+        "recall_weighted": 0.977927,
+        "macro_f1": 0.964856,
+        "weighted_f1": 0.977781,
+        "roc_auc_macro": 0.994481,
+        "roc_auc_weighted": 0.994481,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.960142,
+            "recall": 0.927277,
+            "f1": 0.943424,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.982144,
+            "recall": 0.990468,
+            "f1": 0.986289,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            7829,
+            614
+          ],
+          [
+            325,
+            33772
+          ]
+        ],
+        "fit_seconds": 0.1123,
+        "predict_seconds": 1.5901,
+        "model_size_bytes": 60767350
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_euclidean_knn",
+      "model_name": "Euclidean KNN",
+      "mlflow_run_id": "e2a018c595b34ddf8d8c250d18f45d02",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k": 5,
+        "metric": "euclidean",
+        "weight_mode": "uniform",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.973413,
+      "validation_macro_f1": 0.957314,
+      "test_metrics": {
+        "accuracy": 0.972308,
+        "precision_macro": 0.96636,
+        "precision_weighted": 0.972089,
+        "recall_macro": 0.945521,
+        "recall_weighted": 0.972308,
+        "macro_f1": 0.955497,
+        "weighted_f1": 0.971992,
+        "roc_auc_macro": 0.9934,
+        "roc_auc_weighted": 0.9934,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.956861,
+            "recall": 0.901102,
+            "f1": 0.928144,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.975859,
+            "recall": 0.98994,
+            "f1": 0.982849,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            7608,
+            835
+          ],
+          [
+            343,
+            33754
+          ]
+        ],
+        "fit_seconds": 0.1109,
+        "predict_seconds": 1.5922,
+        "model_size_bytes": 60767282
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_feature_weighted_knn",
+      "model_name": "Feature-Weighted KNN",
+      "mlflow_run_id": "c9e69762c0aa4350a0480890bc269830",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k": 5,
+        "metric": "weighted_euclidean",
+        "weight_mode": "variance",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.976304,
+      "validation_macro_f1": 0.962119,
+      "test_metrics": {
+        "accuracy": 0.975247,
+        "precision_macro": 0.969238,
+        "precision_weighted": 0.975064,
+        "recall_macro": 0.952122,
+        "recall_weighted": 0.975247,
+        "macro_f1": 0.960383,
+        "weighted_f1": 0.975017,
+        "roc_auc_macro": 0.993624,
+        "roc_auc_weighted": 0.993624,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.959577,
+            "recall": 0.913775,
+            "f1": 0.936116,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.978899,
+            "recall": 0.990468,
+            "f1": 0.984649,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            7715,
+            728
+          ],
+          [
+            325,
+            33772
+          ]
+        ],
+        "fit_seconds": 0.1144,
+        "predict_seconds": 1.6049,
+        "model_size_bytes": 60851224
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_adaptive_k_knn",
+      "model_name": "Adaptive-K KNN",
+      "mlflow_run_id": "5348de16ec544255b2a779e4c6cf85f7",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k_min": 3,
+        "k_max_cap": 51,
+        "tie_break": "smallest",
+        "metric": "euclidean",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.974212,
+      "validation_macro_f1": 0.958559,
+      "test_metrics": {
+        "accuracy": 0.973695,
+        "precision_macro": 0.969285,
+        "precision_weighted": 0.973523,
+        "recall_macro": 0.947055,
+        "recall_weighted": 0.973695,
+        "macro_f1": 0.957669,
+        "weighted_f1": 0.973376,
+        "roc_auc_macro": 0.991242,
+        "roc_auc_weighted": 0.991242,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.962257,
+            "recall": 0.902878,
+            "f1": 0.931622,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.976313,
+            "recall": 0.991231,
+            "f1": 0.983715,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            7623,
+            820
+          ],
+          [
+            299,
+            33798
+          ]
+        ],
+        "fit_seconds": 0.1108,
+        "predict_seconds": 22.9468,
+        "model_size_bytes": 60774853
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_improved_knn_pca",
+      "model_name": "Improved KNN (PCA)",
+      "mlflow_run_id": "63e63b3444c54616993040f75ce910ca",
+      "use_pca": true,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k_min": 3,
+        "k_max_cap": 51,
+        "tie_break": "smallest",
+        "weight_mode": "variance",
+        "space": "pca"
+      },
+      "validation_accuracy": 0.98794,
+      "validation_macro_f1": 0.98108,
+      "test_metrics": {
+        "accuracy": 0.987823,
+        "precision_macro": 0.979803,
+        "precision_weighted": 0.987856,
+        "recall_macro": 0.982022,
+        "recall_weighted": 0.987823,
+        "macro_f1": 0.980908,
+        "weighted_f1": 0.987837,
+        "roc_auc_macro": 0.992045,
+        "roc_auc_weighted": 0.992045,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.966451,
+            "recall": 0.972403,
+            "f1": 0.969418,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.993156,
+            "recall": 0.991641,
+            "f1": 0.992398,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            8210,
+            233
+          ],
+          [
+            285,
+            33812
+          ]
+        ],
+        "fit_seconds": 0.1129,
+        "predict_seconds": 23.0342,
+        "model_size_bytes": 60858081
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_improved_knn_ig_weighted",
+      "model_name": "Improved KNN (IG-Weighted)",
+      "mlflow_run_id": "fd013fae1820470d99e91617a7ed73e3",
+      "use_pca": false,
+      "is_probability_calibrated": false,
+      "hyperparameters": {
+        "k_min": 3,
+        "k_max_cap": 51,
+        "tie_break": "smallest",
+        "weight_mode": "ig",
+        "space": "ig_selected_scaled"
+      },
+      "validation_accuracy": 0.98881,
+      "validation_macro_f1": 0.982462,
+      "test_metrics": {
+        "accuracy": 0.989422,
+        "precision_macro": 0.9821,
+        "precision_weighted": 0.989457,
+        "recall_macro": 0.984757,
+        "recall_weighted": 0.989422,
+        "macro_f1": 0.983422,
+        "weighted_f1": 0.989436,
+        "roc_auc_macro": 0.994215,
+        "roc_auc_weighted": 0.994215,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.9699,
+            "recall": 0.977022,
+            "f1": 0.973448,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.9943,
+            "recall": 0.992492,
+            "f1": 0.993395,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            8249,
+            194
+          ],
+          [
+            256,
+            33841
+          ]
+        ],
+        "fit_seconds": 0.0597,
+        "predict_seconds": 31.9701,
+        "model_size_bytes": 47843598
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_decision_tree",
+      "model_name": "Decision Tree",
+      "mlflow_run_id": "cd3616aa11894d439b7ef33af78d797f",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "max_depth": 20,
+        "min_samples_split": 5,
+        "random_state": 42,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.993324,
+      "validation_macro_f1": 0.989528,
+      "test_metrics": {
+        "accuracy": 0.99323,
+        "precision_macro": 0.988935,
+        "precision_weighted": 0.993237,
+        "recall_macro": 0.989806,
+        "recall_weighted": 0.99323,
+        "macro_f1": 0.98937,
+        "weighted_f1": 0.993233,
+        "roc_auc_macro": 0.990905,
+        "roc_auc_weighted": 0.990905,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.981803,
+            "recall": 0.984129,
+            "f1": 0.982965,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.996068,
+            "recall": 0.995483,
+            "f1": 0.995776,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            8309,
+            134
+          ],
+          [
+            154,
+            33943
+          ]
+        ],
+        "fit_seconds": 2.3352,
+        "predict_seconds": 0.0043,
+        "model_size_bytes": 209414
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_random_forest",
+      "model_name": "Random Forest",
+      "mlflow_run_id": "3fa72a837cc54234b76b67e16cb3f75a",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 24,
+        "min_samples_split": 4,
+        "n_jobs": -1,
+        "random_state": 42,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.996239,
+      "validation_macro_f1": 0.994081,
+      "test_metrics": {
+        "accuracy": 0.995651,
+        "precision_macro": 0.9949,
+        "precision_weighted": 0.995647,
+        "recall_macro": 0.991406,
+        "recall_weighted": 0.995651,
+        "macro_f1": 0.993141,
+        "weighted_f1": 0.995643,
+        "roc_auc_macro": 0.999476,
+        "roc_auc_weighted": 0.999476,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.993663,
+            "recall": 0.984366,
+            "f1": 0.988993,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.996138,
+            "recall": 0.998446,
+            "f1": 0.99729,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            8311,
+            132
+          ],
+          [
+            53,
+            34044
+          ]
+        ],
+        "fit_seconds": 9.8983,
+        "predict_seconds": 0.081,
+        "model_size_bytes": 5004665
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_svm",
+      "model_name": "SVM",
+      "mlflow_run_id": "2fd7c0158cde4fafa868bf91e32ac6e1",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "svm_mode": "rbf_nystroem",
+        "nystroem_components": 300,
+        "C": 1.0,
+        "calibrated_cv": 3,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.924587,
+      "validation_macro_f1": 0.8703,
+      "test_metrics": {
+        "accuracy": 0.922379,
+        "precision_macro": 0.909633,
+        "precision_weighted": 0.920756,
+        "recall_macro": 0.836311,
+        "recall_weighted": 0.922379,
+        "macro_f1": 0.866472,
+        "weighted_f1": 0.918577,
+        "roc_auc_macro": 0.972871,
+        "roc_auc_weighted": 0.972871,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.891189,
+            "recall": 0.693592,
+            "f1": 0.780072,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.928077,
+            "recall": 0.97903,
+            "f1": 0.952873,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            5856,
+            2587
+          ],
+          [
+            715,
+            33382
+          ]
+        ],
+        "fit_seconds": 43.673,
+        "predict_seconds": 0.2407,
+        "model_size_bytes": 897826
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_naive_bayes",
+      "model_name": "Naive Bayes",
+      "mlflow_run_id": "dbc0f38e7d634356a5c3cafbe1d71cf0",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "var_smoothing": 1e-09,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.455253,
+      "validation_macro_f1": 0.449132,
+      "test_metrics": {
+        "accuracy": 0.452985,
+        "precision_macro": 0.585855,
+        "precision_weighted": 0.788197,
+        "recall_macro": 0.613765,
+        "recall_weighted": 0.452985,
+        "macro_f1": 0.447059,
+        "weighted_f1": 0.48158,
+        "roc_auc_macro": 0.801223,
+        "roc_auc_weighted": 0.801223,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.250328,
+            "recall": 0.880374,
+            "f1": 0.389815,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.921382,
+            "recall": 0.347157,
+            "f1": 0.504303,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            7433,
+            1010
+          ],
+          [
+            22260,
+            11837
+          ]
+        ],
+        "fit_seconds": 0.0506,
+        "predict_seconds": 0.0077,
+        "model_size_bytes": 164759
+      }
+    },
+    {
+      "model_id": "cicids2017_binary_mlp",
+      "model_name": "MLP",
+      "mlflow_run_id": "8a1e97da88a740f8b6916d5b18ea8887",
+      "use_pca": true,
+      "is_probability_calibrated": true,
+      "hyperparameters": {
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "activation": "relu",
+        "max_iter": 60,
+        "early_stopping": true,
+        "validation_fraction": 0.1,
+        "batch_size": "auto",
+        "random_state": 42,
+        "space": "pca"
+      },
+      "validation_accuracy": 0.974423,
+      "validation_macro_f1": 0.959422,
+      "test_metrics": {
+        "accuracy": 0.974118,
+        "precision_macro": 0.963612,
+        "precision_weighted": 0.973941,
+        "recall_macro": 0.954403,
+        "recall_weighted": 0.974118,
+        "macro_f1": 0.95892,
+        "weighted_f1": 0.973989,
+        "roc_auc_macro": 0.99523,
+        "roc_auc_weighted": 0.99523,
+        "roc_auc_note": null,
+        "labels": [
+          "Attack",
+          "Normal"
+        ],
+        "per_class": {
+          "Attack": {
+            "precision": 0.946485,
+            "recall": 0.92171,
+            "f1": 0.933933,
+            "support": 8443
+          },
+          "Normal": {
+            "precision": 0.980739,
+            "recall": 0.987096,
+            "f1": 0.983907,
+            "support": 34097
+          }
+        },
+        "confusion_matrix": [
+          [
+            7782,
+            661
+          ],
+          [
+            440,
+            33657
+          ]
+        ],
+        "fit_seconds": 19.3047,
+        "predict_seconds": 0.0328,
+        "model_size_bytes": 389964
+      }
+    }
+  ]
+}

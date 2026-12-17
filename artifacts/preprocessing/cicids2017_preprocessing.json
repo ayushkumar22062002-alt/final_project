@@ -1,0 +1,254 @@
+{
+  "dataset": "CICIDS2017 (Stratified Sample)",
+  "sample_fraction": 0.1,
+  "feature_count_after_schema_validation": 77,
+  "constant_columns_in_train": [
+    "Bwd PSH Flags",
+    "Bwd URG Flags",
+    "Fwd Avg Bytes/Bulk",
+    "Fwd Avg Packets/Bulk",
+    "Fwd Avg Bulk Rate",
+    "Bwd Avg Bytes/Bulk",
+    "Bwd Avg Packets/Bulk",
+    "Bwd Avg Bulk Rate"
+  ],
+  "train_duplicates_removed": 8807,
+  "split_shapes": {
+    "train": [
+      189708,
+      77
+    ],
+    "val": [
+      42539,
+      77
+    ],
+    "test": [
+      42540,
+      77
+    ]
+  },
+  "nan_or_inf_after_transform": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "class_distribution": {
+    "train": {
+      "Normal Traffic": {
+        "count": 155102,
+        "percentage": 81.7583
+      },
+      "DoS/DDoS": {
+        "count": 22839,
+        "percentage": 12.039
+      },
+      "Port Scanning": {
+        "count": 10473,
+        "percentage": 5.5206
+      },
+      "Brute Force": {
+        "count": 854,
+        "percentage": 0.4502
+      },
+      "Botnet": {
+        "count": 254,
+        "percentage": 0.1339
+      },
+      "Web Attack": {
+        "count": 153,
+        "percentage": 0.0807
+      },
+      "Other Attack": {
+        "count": 33,
+        "percentage": 0.0174
+      }
+    },
+    "val": {
+      "Normal Traffic": {
+        "count": 34096,
+        "percentage": 80.1523
+      },
+      "DoS/DDoS": {
+        "count": 5720,
+        "percentage": 13.4465
+      },
+      "Port Scanning": {
+        "count": 2393,
+        "percentage": 5.6254
+      },
+      "Brute Force": {
+        "count": 235,
+        "percentage": 0.5524
+      },
+      "Botnet": {
+        "count": 55,
+        "percentage": 0.1293
+      },
+      "Web Attack": {
+        "count": 33,
+        "percentage": 0.0776
+      },
+      "Other Attack": {
+        "count": 7,
+        "percentage": 0.0165
+      }
+    },
+    "test": {
+      "Normal Traffic": {
+        "count": 34097,
+        "percentage": 80.1528
+      },
+      "DoS/DDoS": {
+        "count": 5721,
+        "percentage": 13.4485
+      },
+      "Port Scanning": {
+        "count": 2394,
+        "percentage": 5.6276
+      },
+      "Brute Force": {
+        "count": 235,
+        "percentage": 0.5524
+      },
+      "Botnet": {
+        "count": 54,
+        "percentage": 0.1269
+      },
+      "Web Attack": {
+        "count": 32,
+        "percentage": 0.0752
+      },
+      "Other Attack": {
+        "count": 7,
+        "percentage": 0.0165
+      }
+    }
+  },
+  "outlier_diagnostics_train": {
+    "method": "IQR",
+    "iqr_multiplier": 1.5,
+    "features_with_outliers": 67,
+    "top_outlier_features": [
+      {
+        "feature": "Fwd IAT Std",
+        "outlier_count": 44932,
+        "outlier_percentage": 23.6848,
+        "q1": 0.0,
+        "q3": 107841.661495,
+        "iqr": 107841.661495
+      },
+      {
+        "feature": "Fwd IAT Max",
+        "outlier_count": 44140,
+        "outlier_percentage": 23.2673,
+        "q1": 0.0,
+        "q3": 1620760.75,
+        "iqr": 1620760.75
+      },
+      {
+        "feature": "Packet Length Variance",
+        "outlier_count": 43292,
+        "outlier_percentage": 22.8203,
+        "q1": 5.333333,
+        "q3": 45803.95775,
+        "iqr": 45798.624416
+      },
+      {
+        "feature": "Destination Port",
+        "outlier_count": 43016,
+        "outlier_percentage": 22.6748,
+        "q1": 53.0,
+        "q3": 443.0,
+        "iqr": 390.0
+      },
+      {
+        "feature": "Bwd Packet Length Std",
+        "outlier_count": 43015,
+        "outlier_percentage": 22.6743,
+        "q1": 0.0,
+        "q3": 124.884761,
+        "iqr": 124.884761
+      },
+      {
+        "feature": "Bwd Packet Length Max",
+        "outlier_count": 42946,
+        "outlier_percentage": 22.6379,
+        "q1": 6.0,
+        "q3": 341.0,
+        "iqr": 335.0
+      },
+      {
+        "feature": "Fwd IAT Total",
+        "outlier_count": 42822,
+        "outlier_percentage": 22.5726,
+        "q1": 0.0,
+        "q3": 2068897.0,
+        "iqr": 2068897.0
+      },
+      {
+        "feature": "Total Length of Bwd Packets",
+        "outlier_count": 42608,
+        "outlier_percentage": 22.4598,
+        "q1": 6.0,
+        "q3": 590.0,
+        "iqr": 584.0
+      },
+      {
+        "feature": "Subflow Bwd Bytes",
+        "outlier_count": 42608,
+        "outlier_percentage": 22.4598,
+        "q1": 6.0,
+        "q3": 590.0,
+        "iqr": 584.0
+      },
+      {
+        "feature": "Bwd IAT Std",
+        "outlier_count": 40351,
+        "outlier_percentage": 21.2701,
+        "q1": 0.0,
+        "q3": 18677.743254,
+        "iqr": 18677.743254
+      },
+      {
+        "feature": "Idle Mean",
+        "outlier_count": 39341,
+        "outlier_percentage": 20.7377,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      {
+        "feature": "Idle Max",
+        "outlier_count": 39341,
+        "outlier_percentage": 20.7377,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      {
+        "feature": "Idle Min",
+        "outlier_count": 39341,
+        "outlier_percentage": 20.7377,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      {
+        "feature": "Fwd IAT Mean",
+        "outlier_count": 39157,
+        "outlier_percentage": 20.6407,
+        "q1": 0.0,
+        "q3": 445810.39585,
+        "iqr": 445810.39585
+      },
+      {
+        "feature": "Active Mean",
+        "outlier_count": 38747,
+        "outlier_percentage": 20.4245,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      }
+    ]
+  }
+}

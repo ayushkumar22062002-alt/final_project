@@ -1,0 +1,77 @@
+{
+  "variance_threshold": 0.95,
+  "n_components": 10,
+  "total_explained_variance_pct": 95.0203,
+  "components": [
+    {
+      "component": "PC1",
+      "eigenvalue": 10.007969,
+      "variance_ratio": 0.400317,
+      "variance_pct": 40.0317,
+      "cumulative_variance_pct": 40.0317
+    },
+    {
+      "component": "PC2",
+      "eigenvalue": 2.663524,
+      "variance_ratio": 0.10654,
+      "variance_pct": 10.654,
+      "cumulative_variance_pct": 50.6857
+    },
+    {
+      "component": "PC3",
+      "eigenvalue": 2.301238,
+      "variance_ratio": 0.092049,
+      "variance_pct": 9.2049,
+      "cumulative_variance_pct": 59.8906
+    },
+    {
+      "component": "PC4",
+      "eigenvalue": 2.156839,
+      "variance_ratio": 0.086273,
+      "variance_pct": 8.6273,
+      "cumulative_variance_pct": 68.5179
+    },
+    {
+      "component": "PC5",
+      "eigenvalue": 1.842933,
+      "variance_ratio": 0.073717,
+      "variance_pct": 7.3717,
+      "cumulative_variance_pct": 75.8896
+    },
+    {
+      "component": "PC6",
+      "eigenvalue": 1.369889,
+      "variance_ratio": 0.054795,
+      "variance_pct": 5.4795,
+      "cumulative_variance_pct": 81.3691
+    },
+    {
+      "component": "PC7",
+      "eigenvalue": 1.088575,
+      "variance_ratio": 0.043543,
+      "variance_pct": 4.3543,
+      "cumulative_variance_pct": 85.7234
+    },
+    {
+      "component": "PC8",
+      "eigenvalue": 0.887193,
+      "variance_ratio": 0.035488,
+      "variance_pct": 3.5488,
+      "cumulative_variance_pct": 89.2722
+    },
+    {
+      "component": "PC9",
+      "eigenvalue": 0.769162,
+      "variance_ratio": 0.030766,
+      "variance_pct": 3.0766,
+      "cumulative_variance_pct": 92.3488
+    },
+    {
+      "component": "PC10",
+      "eigenvalue": 0.667866,
+      "variance_ratio": 0.026715,
+      "variance_pct": 2.6715,
+      "cumulative_variance_pct": 95.0203
+    }
+  ]
+}

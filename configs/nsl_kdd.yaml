@@ -1,0 +1,69 @@
+dataset:
+  name: nsl_kdd
+  version: "NSL-KDD (KDDTrain+ / KDDTest+)"
+  raw_dir: data/raw/nsl_kdd
+  processed_dir: data/processed/nsl_kdd
+  train_file: KDDTrain+.txt
+  test_file: KDDTest+.txt
+  train_20pct_file: KDDTrain+_20Percent.txt
+  has_header: false
+  include_difficulty_column: true
+  sources:
+    KDDTrain+.txt:
+      - https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTrain%2B.txt
+      - https://raw.githubusercontent.com/jmnwong/NSL-KDD-Dataset/master/KDDTrain%2B.txt
+    KDDTest+.txt:
+      - https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTest%2B.txt
+      - https://raw.githubusercontent.com/jmnwong/NSL-KDD-Dataset/master/KDDTest%2B.txt
+    KDDTrain+_20Percent.txt:
+      - https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTrain%2B_20Percent.txt
+      - https://raw.githubusercontent.com/jmnwong/NSL-KDD-Dataset/master/KDDTrain%2B_20Percent.txt
+
+classification:
+  modes:
+    - binary
+    - multiclass
+  normal_label: Normal
+  multiclass_classes:
+    - Normal
+    - DoS
+    - Probe
+    - R2L
+    - U2R
+
+splitting:
+  use_official_test_split: true
+  validation_size: 0.15
+  random_seed: 42
+  stratify: true
+
+preprocessing:
+  categorical_encoding: onehot # onehot | ordinal
+  scaler: standard             # standard | minmax
+  drop_train_duplicates: true
+  handle_inf_as_nan: true
+
+feature_selection:
+  method: information_gain
+  top_k: 23
+  n_bins: 10
+  discretization_strategy: quantile
+
+pca:
+  variance_threshold: 0.95
+  n_components: null           # null -> determined automatically by variance_threshold
+
+knn:
+  k_fixed: 5
+  k_min: 3
+  k_max: null                  # null -> floor(sqrt(n_train))
+  k_max_cap: 51                # optional cap for adaptive search efficiency; set null for exact sqrt(n)
+  adaptive_tie_break: smallest # smallest | largest
+  distance_metric: euclidean
+  weight_mode: ig              # ig | variance | uniform
+  use_pca: true
+  chunk_size: 1024
+
+tracking:
+  experiment_name: nids-nsl-kdd
+  tracking_uri: mlruns

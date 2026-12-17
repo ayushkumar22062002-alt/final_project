@@ -1,0 +1,614 @@
+{
+  "paper_reported_reference": {
+    "citation": "Wang et al., 'Research on Network Security Threat Classification and Detection Based on KNN Algorithm', IEEE ISCTT 2025",
+    "reported_headline_multiclass": {
+      "accuracy": 0.937,
+      "f1_score": 0.924,
+      "auc": 0.962
+    },
+    "reported_feature_selection": {
+      "nsl_kdd_raw_features": 41,
+      "nsl_kdd_ig_selected": 23
+    },
+    "reported_pca": {
+      "nsl_kdd_components": 12,
+      "nsl_kdd_cumulative_variance_pct": 95.57
+    },
+    "reported_euclidean_avg_accuracy": 0.919,
+    "note": "Original paper figures are reported as published by the authors. They are kept strictly separate from our observed empirical metrics below."
+  },
+  "observed_experiments": {
+    "cicids2017_binary": {
+      "dataset": "cicids2017",
+      "classification_mode": "binary",
+      "sample_mode": "stratified_sample_10pct",
+      "split_sizes": {
+        "train": 189713,
+        "val": 42539,
+        "test": 42540
+      },
+      "ig_top_k": 25,
+      "pca_n_components": 10,
+      "pca_explained_variance_pct": 95.1781,
+      "best_by_macro_f1": {
+        "model_name": "Random Forest",
+        "accuracy": 0.995651,
+        "macro_f1": 0.993141,
+        "weighted_f1": 0.995643,
+        "roc_auc_weighted": 0.999476
+      },
+      "best_by_accuracy": {
+        "model_name": "Random Forest",
+        "accuracy": 0.995651,
+        "macro_f1": 0.993141
+      },
+      "leaderboard": [
+        {
+          "model_name": "Random Forest",
+          "use_pca": true,
+          "accuracy": 0.995651,
+          "macro_f1": 0.993141,
+          "weighted_f1": 0.995643,
+          "roc_auc_weighted": 0.999476,
+          "fit_seconds": 9.8983,
+          "predict_seconds": 0.081,
+          "model_size_bytes": 5004665
+        },
+        {
+          "model_name": "Decision Tree",
+          "use_pca": true,
+          "accuracy": 0.99323,
+          "macro_f1": 0.98937,
+          "weighted_f1": 0.993233,
+          "roc_auc_weighted": 0.990905,
+          "fit_seconds": 2.3352,
+          "predict_seconds": 0.0043,
+          "model_size_bytes": 209414
+        },
+        {
+          "model_name": "Improved KNN (IG-Weighted)",
+          "use_pca": false,
+          "accuracy": 0.989422,
+          "macro_f1": 0.983422,
+          "weighted_f1": 0.989436,
+          "roc_auc_weighted": 0.994215,
+          "fit_seconds": 0.0597,
+          "predict_seconds": 31.9701,
+          "model_size_bytes": 47843598
+        },
+        {
+          "model_name": "Improved KNN (PCA)",
+          "use_pca": true,
+          "accuracy": 0.987823,
+          "macro_f1": 0.980908,
+          "weighted_f1": 0.987837,
+          "roc_auc_weighted": 0.992045,
+          "fit_seconds": 0.1129,
+          "predict_seconds": 23.0342,
+          "model_size_bytes": 60858081
+        },
+        {
+          "model_name": "Standard KNN",
+          "use_pca": true,
+          "accuracy": 0.977927,
+          "macro_f1": 0.964856,
+          "weighted_f1": 0.977781,
+          "roc_auc_weighted": 0.994481,
+          "fit_seconds": 0.1123,
+          "predict_seconds": 1.5901,
+          "model_size_bytes": 60767350
+        },
+        {
+          "model_name": "Feature-Weighted KNN",
+          "use_pca": true,
+          "accuracy": 0.975247,
+          "macro_f1": 0.960383,
+          "weighted_f1": 0.975017,
+          "roc_auc_weighted": 0.993624,
+          "fit_seconds": 0.1144,
+          "predict_seconds": 1.6049,
+          "model_size_bytes": 60851224
+        },
+        {
+          "model_name": "MLP",
+          "use_pca": true,
+          "accuracy": 0.974118,
+          "macro_f1": 0.95892,
+          "weighted_f1": 0.973989,
+          "roc_auc_weighted": 0.99523,
+          "fit_seconds": 19.3047,
+          "predict_seconds": 0.0328,
+          "model_size_bytes": 389964
+        },
+        {
+          "model_name": "Adaptive-K KNN",
+          "use_pca": true,
+          "accuracy": 0.973695,
+          "macro_f1": 0.957669,
+          "weighted_f1": 0.973376,
+          "roc_auc_weighted": 0.991242,
+          "fit_seconds": 0.1108,
+          "predict_seconds": 22.9468,
+          "model_size_bytes": 60774853
+        },
+        {
+          "model_name": "Euclidean KNN",
+          "use_pca": true,
+          "accuracy": 0.972308,
+          "macro_f1": 0.955497,
+          "weighted_f1": 0.971992,
+          "roc_auc_weighted": 0.9934,
+          "fit_seconds": 0.1109,
+          "predict_seconds": 1.5922,
+          "model_size_bytes": 60767282
+        },
+        {
+          "model_name": "SVM",
+          "use_pca": true,
+          "accuracy": 0.922379,
+          "macro_f1": 0.866472,
+          "weighted_f1": 0.918577,
+          "roc_auc_weighted": 0.972871,
+          "fit_seconds": 43.673,
+          "predict_seconds": 0.2407,
+          "model_size_bytes": 897826
+        },
+        {
+          "model_name": "Naive Bayes",
+          "use_pca": true,
+          "accuracy": 0.452985,
+          "macro_f1": 0.447059,
+          "weighted_f1": 0.48158,
+          "roc_auc_weighted": 0.801223,
+          "fit_seconds": 0.0506,
+          "predict_seconds": 0.0077,
+          "model_size_bytes": 164759
+        }
+      ]
+    },
+    "cicids2017_multiclass": {
+      "dataset": "cicids2017",
+      "classification_mode": "multiclass",
+      "sample_mode": "stratified_sample_10pct",
+      "split_sizes": {
+        "train": 189708,
+        "val": 42539,
+        "test": 42540
+      },
+      "ig_top_k": 25,
+      "pca_n_components": 10,
+      "pca_explained_variance_pct": 95.0203,
+      "best_by_macro_f1": {
+        "model_name": "Random Forest",
+        "accuracy": 0.983592,
+        "macro_f1": 0.764306,
+        "weighted_f1": 0.983185,
+        "roc_auc_weighted": 0.998686
+      },
+      "best_by_accuracy": {
+        "model_name": "Decision Tree",
+        "accuracy": 0.987259,
+        "macro_f1": 0.741103
+      },
+      "leaderboard": [
+        {
+          "model_name": "Random Forest",
+          "use_pca": true,
+          "accuracy": 0.983592,
+          "macro_f1": 0.764306,
+          "weighted_f1": 0.983185,
+          "roc_auc_weighted": 0.998686,
+          "fit_seconds": 10.7934,
+          "predict_seconds": 0.1111,
+          "model_size_bytes": 7682931
+        },
+        {
+          "model_name": "Improved KNN (IG-Weighted)",
+          "use_pca": false,
+          "accuracy": 0.981993,
+          "macro_f1": 0.754754,
+          "weighted_f1": 0.981921,
+          "roc_auc_weighted": 0.991634,
+          "fit_seconds": 0.0892,
+          "predict_seconds": 32.1734,
+          "model_size_bytes": 51782657
+        },
+        {
+          "model_name": "Improved KNN (PCA)",
+          "use_pca": true,
+          "accuracy": 0.973484,
+          "macro_f1": 0.75387,
+          "weighted_f1": 0.973194,
+          "roc_auc_weighted": 0.99066,
+          "fit_seconds": 0.1249,
+          "predict_seconds": 23.0749,
+          "model_size_bytes": 60875231
+        },
+        {
+          "model_name": "Decision Tree",
+          "use_pca": true,
+          "accuracy": 0.987259,
+          "macro_f1": 0.741103,
+          "weighted_f1": 0.9871,
+          "roc_auc_weighted": 0.990267,
+          "fit_seconds": 2.5273,
+          "predict_seconds": 0.0056,
+          "model_size_bytes": 233315
+        },
+        {
+          "model_name": "Standard KNN",
+          "use_pca": true,
+          "accuracy": 0.977104,
+          "macro_f1": 0.737355,
+          "weighted_f1": 0.976952,
+          "roc_auc_weighted": 0.992901,
+          "fit_seconds": 0.1227,
+          "predict_seconds": 1.4371,
+          "model_size_bytes": 60766015
+        },
+        {
+          "model_name": "Euclidean KNN",
+          "use_pca": true,
+          "accuracy": 0.976728,
+          "macro_f1": 0.73513,
+          "weighted_f1": 0.976596,
+          "roc_auc_weighted": 0.992742,
+          "fit_seconds": 0.1242,
+          "predict_seconds": 1.3854,
+          "model_size_bytes": 60766038
+        },
+        {
+          "model_name": "Adaptive-K KNN",
+          "use_pca": true,
+          "accuracy": 0.970921,
+          "macro_f1": 0.73143,
+          "weighted_f1": 0.97054,
+          "roc_auc_weighted": 0.990339,
+          "fit_seconds": 0.1241,
+          "predict_seconds": 22.9262,
+          "model_size_bytes": 60774669
+        },
+        {
+          "model_name": "Feature-Weighted KNN",
+          "use_pca": true,
+          "accuracy": 0.976681,
+          "macro_f1": 0.727497,
+          "weighted_f1": 0.976539,
+          "roc_auc_weighted": 0.992861,
+          "fit_seconds": 0.1252,
+          "predict_seconds": 1.406,
+          "model_size_bytes": 60866580
+        },
+        {
+          "model_name": "MLP",
+          "use_pca": true,
+          "accuracy": 0.955994,
+          "macro_f1": 0.565268,
+          "weighted_f1": 0.953986,
+          "roc_auc_weighted": 0.993617,
+          "fit_seconds": 16.6163,
+          "predict_seconds": 0.0393,
+          "model_size_bytes": 402638
+        },
+        {
+          "model_name": "SVM",
+          "use_pca": true,
+          "accuracy": 0.925247,
+          "macro_f1": 0.415507,
+          "weighted_f1": 0.921277,
+          "roc_auc_weighted": 0.977737,
+          "fit_seconds": 239.9287,
+          "predict_seconds": 0.2737,
+          "model_size_bytes": 942341
+        },
+        {
+          "model_name": "Naive Bayes",
+          "use_pca": true,
+          "accuracy": 0.298449,
+          "macro_f1": 0.195563,
+          "weighted_f1": 0.3448,
+          "roc_auc_weighted": 0.852119,
+          "fit_seconds": 0.077,
+          "predict_seconds": 0.0221,
+          "model_size_bytes": 166617
+        }
+      ]
+    },
+    "nsl_kdd_binary": {
+      "dataset": "nsl_kdd",
+      "classification_mode": "binary",
+      "sample_mode": "full",
+      "split_sizes": {
+        "train": 107063,
+        "val": 18896,
+        "test": 22544
+      },
+      "ig_top_k": 23,
+      "pca_n_components": 13,
+      "pca_explained_variance_pct": 95.7592,
+      "best_by_macro_f1": {
+        "model_name": "Decision Tree",
+        "accuracy": 0.781627,
+        "macro_f1": 0.781423,
+        "weighted_f1": 0.780498,
+        "roc_auc_weighted": 0.847709
+      },
+      "best_by_accuracy": {
+        "model_name": "Decision Tree",
+        "accuracy": 0.781627,
+        "macro_f1": 0.781423
+      },
+      "leaderboard": [
+        {
+          "model_name": "Decision Tree",
+          "use_pca": true,
+          "accuracy": 0.781627,
+          "macro_f1": 0.781423,
+          "weighted_f1": 0.780498,
+          "roc_auc_weighted": 0.847709,
+          "fit_seconds": 1.7252,
+          "predict_seconds": 0.0028,
+          "model_size_bytes": 250859
+        },
+        {
+          "model_name": "Improved KNN (IG-Weighted)",
+          "use_pca": false,
+          "accuracy": 0.7783,
+          "macro_f1": 0.777754,
+          "weighted_f1": 0.776227,
+          "roc_auc_weighted": 0.825534,
+          "fit_seconds": 0.0607,
+          "predict_seconds": 20.1205,
+          "model_size_bytes": 19016436
+        },
+        {
+          "model_name": "Adaptive-K KNN",
+          "use_pca": true,
+          "accuracy": 0.760468,
+          "macro_f1": 0.758993,
+          "weighted_f1": 0.756381,
+          "roc_auc_weighted": 0.812113,
+          "fit_seconds": 0.0639,
+          "predict_seconds": 12.6968,
+          "model_size_bytes": 44402982
+        },
+        {
+          "model_name": "Euclidean KNN",
+          "use_pca": true,
+          "accuracy": 0.758339,
+          "macro_f1": 0.756789,
+          "weighted_f1": 0.7541,
+          "roc_auc_weighted": 0.820171,
+          "fit_seconds": 0.0644,
+          "predict_seconds": 0.7486,
+          "model_size_bytes": 44398257
+        },
+        {
+          "model_name": "SVM",
+          "use_pca": true,
+          "accuracy": 0.756964,
+          "macro_f1": 0.755438,
+          "weighted_f1": 0.752762,
+          "roc_auc_weighted": 0.851152,
+          "fit_seconds": 12.4635,
+          "predict_seconds": 0.1395,
+          "model_size_bytes": 957487
+        },
+        {
+          "model_name": "Standard KNN",
+          "use_pca": true,
+          "accuracy": 0.753149,
+          "macro_f1": 0.751474,
+          "weighted_f1": 0.748648,
+          "roc_auc_weighted": 0.8172,
+          "fit_seconds": 0.0662,
+          "predict_seconds": 1.2907,
+          "model_size_bytes": 44398349
+        },
+        {
+          "model_name": "MLP",
+          "use_pca": true,
+          "accuracy": 0.748758,
+          "macro_f1": 0.746601,
+          "weighted_f1": 0.743363,
+          "roc_auc_weighted": 0.873963,
+          "fit_seconds": 6.3733,
+          "predict_seconds": 0.0179,
+          "model_size_bytes": 458759
+        },
+        {
+          "model_name": "Random Forest",
+          "use_pca": true,
+          "accuracy": 0.743834,
+          "macro_f1": 0.742562,
+          "weighted_f1": 0.740055,
+          "roc_auc_weighted": 0.91246,
+          "fit_seconds": 4.872,
+          "predict_seconds": 0.051,
+          "model_size_bytes": 3500915
+        },
+        {
+          "model_name": "Naive Bayes",
+          "use_pca": true,
+          "accuracy": 0.742016,
+          "macro_f1": 0.739392,
+          "weighted_f1": 0.735771,
+          "roc_auc_weighted": 0.893779,
+          "fit_seconds": 0.0298,
+          "predict_seconds": 0.0057,
+          "model_size_bytes": 220811
+        },
+        {
+          "model_name": "Improved KNN (PCA)",
+          "use_pca": true,
+          "accuracy": 0.740241,
+          "macro_f1": 0.738549,
+          "weighted_f1": 0.735635,
+          "roc_auc_weighted": 0.780342,
+          "fit_seconds": 0.065,
+          "predict_seconds": 12.378,
+          "model_size_bytes": 44432415
+        },
+        {
+          "model_name": "Feature-Weighted KNN",
+          "use_pca": true,
+          "accuracy": 0.738955,
+          "macro_f1": 0.737225,
+          "weighted_f1": 0.734273,
+          "roc_auc_weighted": 0.787821,
+          "fit_seconds": 0.0669,
+          "predict_seconds": 0.7577,
+          "model_size_bytes": 44428219
+        }
+      ]
+    },
+    "nsl_kdd_multiclass": {
+      "dataset": "nsl_kdd",
+      "classification_mode": "multiclass",
+      "sample_mode": "full",
+      "split_sizes": {
+        "train": 107064,
+        "val": 18896,
+        "test": 22544
+      },
+      "ig_top_k": 23,
+      "pca_n_components": 13,
+      "pca_explained_variance_pct": 95.0826,
+      "best_by_macro_f1": {
+        "model_name": "Improved KNN (IG-Weighted)",
+        "accuracy": 0.762952,
+        "macro_f1": 0.510961,
+        "weighted_f1": 0.725653,
+        "roc_auc_weighted": 0.82023
+      },
+      "best_by_accuracy": {
+        "model_name": "Improved KNN (IG-Weighted)",
+        "accuracy": 0.762952,
+        "macro_f1": 0.510961
+      },
+      "leaderboard": [
+        {
+          "model_name": "Improved KNN (IG-Weighted)",
+          "use_pca": false,
+          "accuracy": 0.762952,
+          "macro_f1": 0.510961,
+          "weighted_f1": 0.725653,
+          "roc_auc_weighted": 0.82023,
+          "fit_seconds": 0.0786,
+          "predict_seconds": 19.9328,
+          "model_size_bytes": 20204803
+        },
+        {
+          "model_name": "Naive Bayes",
+          "use_pca": true,
+          "accuracy": 0.718062,
+          "macro_f1": 0.506289,
+          "weighted_f1": 0.686622,
+          "roc_auc_weighted": 0.83193,
+          "fit_seconds": 0.0333,
+          "predict_seconds": 0.0106,
+          "model_size_bytes": 221973
+        },
+        {
+          "model_name": "Euclidean KNN",
+          "use_pca": true,
+          "accuracy": 0.745387,
+          "macro_f1": 0.500047,
+          "weighted_f1": 0.70722,
+          "roc_auc_weighted": 0.817788,
+          "fit_seconds": 0.0776,
+          "predict_seconds": 0.7387,
+          "model_size_bytes": 44436289
+        },
+        {
+          "model_name": "Adaptive-K KNN",
+          "use_pca": true,
+          "accuracy": 0.744766,
+          "macro_f1": 0.498946,
+          "weighted_f1": 0.706601,
+          "roc_auc_weighted": 0.812339,
+          "fit_seconds": 0.0669,
+          "predict_seconds": 12.6604,
+          "model_size_bytes": 44442177
+        },
+        {
+          "model_name": "SVM",
+          "use_pca": true,
+          "accuracy": 0.743391,
+          "macro_f1": 0.49436,
+          "weighted_f1": 0.705144,
+          "roc_auc_weighted": 0.903697,
+          "fit_seconds": 37.1705,
+          "predict_seconds": 0.1519,
+          "model_size_bytes": 986549
+        },
+        {
+          "model_name": "Random Forest",
+          "use_pca": true,
+          "accuracy": 0.738112,
+          "macro_f1": 0.494126,
+          "weighted_f1": 0.697164,
+          "roc_auc_weighted": 0.912722,
+          "fit_seconds": 5.3373,
+          "predict_seconds": 0.0624,
+          "model_size_bytes": 4385421
+        },
+        {
+          "model_name": "Standard KNN",
+          "use_pca": true,
+          "accuracy": 0.738999,
+          "macro_f1": 0.493487,
+          "weighted_f1": 0.700755,
+          "roc_auc_weighted": 0.813918,
+          "fit_seconds": 0.063,
+          "predict_seconds": 1.2827,
+          "model_size_bytes": 44436361
+        },
+        {
+          "model_name": "MLP",
+          "use_pca": true,
+          "accuracy": 0.740064,
+          "macro_f1": 0.483482,
+          "weighted_f1": 0.702161,
+          "roc_auc_weighted": 0.897586,
+          "fit_seconds": 7.546,
+          "predict_seconds": 0.0208,
+          "model_size_bytes": 465455
+        },
+        {
+          "model_name": "Decision Tree",
+          "use_pca": true,
+          "accuracy": 0.739443,
+          "macro_f1": 0.482635,
+          "weighted_f1": 0.696213,
+          "roc_auc_weighted": 0.745024,
+          "fit_seconds": 2.1025,
+          "predict_seconds": 0.0031,
+          "model_size_bytes": 255143
+        },
+        {
+          "model_name": "Improved KNN (PCA)",
+          "use_pca": true,
+          "accuracy": 0.726136,
+          "macro_f1": 0.479837,
+          "weighted_f1": 0.687963,
+          "roc_auc_weighted": 0.79071,
+          "fit_seconds": 0.0672,
+          "predict_seconds": 12.5063,
+          "model_size_bytes": 44456414
+        },
+        {
+          "model_name": "Feature-Weighted KNN",
+          "use_pca": true,
+          "accuracy": 0.725337,
+          "macro_f1": 0.47876,
+          "weighted_f1": 0.686888,
+          "roc_auc_weighted": 0.800136,
+          "fit_seconds": 0.0687,
+          "predict_seconds": 0.7479,
+          "model_size_bytes": 44451397
+        }
+      ]
+    }
+  }
+}

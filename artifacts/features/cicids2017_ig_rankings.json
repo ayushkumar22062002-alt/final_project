@@ -1,0 +1,417 @@
+{
+  "top_k": 25,
+  "selected_features": [
+    "Init_Win_bytes_backward",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Max Packet Length",
+    "Average Packet Size",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "Packet Length Mean",
+    "Bwd Header Length",
+    "Fwd Header Length",
+    "Fwd Packet Length Max",
+    "Flow IAT Max",
+    "Fwd IAT Mean",
+    "Bwd Packet Length Std",
+    "Fwd IAT Max",
+    "Fwd Packets/s",
+    "Flow Packets/s",
+    "Bwd Packet Length Min",
+    "Fwd IAT Total",
+    "Flow Duration",
+    "Flow Bytes/s"
+  ],
+  "rankings": [
+    {
+      "rank": 1,
+      "feature": "Init_Win_bytes_backward",
+      "information_gain": 0.502851
+    },
+    {
+      "rank": 2,
+      "feature": "Bwd Packet Length Mean",
+      "information_gain": 0.486419
+    },
+    {
+      "rank": 3,
+      "feature": "Avg Bwd Segment Size",
+      "information_gain": 0.486419
+    },
+    {
+      "rank": 4,
+      "feature": "Bwd Packet Length Max",
+      "information_gain": 0.473126
+    },
+    {
+      "rank": 5,
+      "feature": "Max Packet Length",
+      "information_gain": 0.454548
+    },
+    {
+      "rank": 6,
+      "feature": "Average Packet Size",
+      "information_gain": 0.445335
+    },
+    {
+      "rank": 7,
+      "feature": "Total Length of Bwd Packets",
+      "information_gain": 0.427205
+    },
+    {
+      "rank": 8,
+      "feature": "Subflow Bwd Bytes",
+      "information_gain": 0.427205
+    },
+    {
+      "rank": 9,
+      "feature": "Destination Port",
+      "information_gain": 0.412771
+    },
+    {
+      "rank": 10,
+      "feature": "Packet Length Std",
+      "information_gain": 0.405564
+    },
+    {
+      "rank": 11,
+      "feature": "Packet Length Variance",
+      "information_gain": 0.405564
+    },
+    {
+      "rank": 12,
+      "feature": "Packet Length Mean",
+      "information_gain": 0.397234
+    },
+    {
+      "rank": 13,
+      "feature": "Bwd Header Length",
+      "information_gain": 0.342362
+    },
+    {
+      "rank": 14,
+      "feature": "Fwd Header Length",
+      "information_gain": 0.321601
+    },
+    {
+      "rank": 15,
+      "feature": "Fwd Packet Length Max",
+      "information_gain": 0.305046
+    },
+    {
+      "rank": 16,
+      "feature": "Flow IAT Max",
+      "information_gain": 0.303089
+    },
+    {
+      "rank": 17,
+      "feature": "Fwd IAT Mean",
+      "information_gain": 0.300716
+    },
+    {
+      "rank": 18,
+      "feature": "Bwd Packet Length Std",
+      "information_gain": 0.299804
+    },
+    {
+      "rank": 19,
+      "feature": "Fwd IAT Max",
+      "information_gain": 0.299609
+    },
+    {
+      "rank": 20,
+      "feature": "Fwd Packets/s",
+      "information_gain": 0.293422
+    },
+    {
+      "rank": 21,
+      "feature": "Flow Packets/s",
+      "information_gain": 0.28659
+    },
+    {
+      "rank": 22,
+      "feature": "Bwd Packet Length Min",
+      "information_gain": 0.266131
+    },
+    {
+      "rank": 23,
+      "feature": "Fwd IAT Total",
+      "information_gain": 0.263299
+    },
+    {
+      "rank": 24,
+      "feature": "Flow Duration",
+      "information_gain": 0.262851
+    },
+    {
+      "rank": 25,
+      "feature": "Flow Bytes/s",
+      "information_gain": 0.261417
+    },
+    {
+      "rank": 26,
+      "feature": "Flow IAT Mean",
+      "information_gain": 0.261122
+    },
+    {
+      "rank": 27,
+      "feature": "Bwd Packets/s",
+      "information_gain": 0.254422
+    },
+    {
+      "rank": 28,
+      "feature": "Total Length of Fwd Packets",
+      "information_gain": 0.249483
+    },
+    {
+      "rank": 29,
+      "feature": "Subflow Fwd Bytes",
+      "information_gain": 0.249483
+    },
+    {
+      "rank": 30,
+      "feature": "Flow IAT Std",
+      "information_gain": 0.248241
+    },
+    {
+      "rank": 31,
+      "feature": "Total Fwd Packets",
+      "information_gain": 0.247699
+    },
+    {
+      "rank": 32,
+      "feature": "Subflow Fwd Packets",
+      "information_gain": 0.247699
+    },
+    {
+      "rank": 33,
+      "feature": "Total Backward Packets",
+      "information_gain": 0.246214
+    },
+    {
+      "rank": 34,
+      "feature": "Subflow Bwd Packets",
+      "information_gain": 0.246214
+    },
+    {
+      "rank": 35,
+      "feature": "Init_Win_bytes_forward",
+      "information_gain": 0.207616
+    },
+    {
+      "rank": 36,
+      "feature": "Min Packet Length",
+      "information_gain": 0.204601
+    },
+    {
+      "rank": 37,
+      "feature": "Fwd Packet Length Min",
+      "information_gain": 0.203819
+    },
+    {
+      "rank": 38,
+      "feature": "Fwd Packet Length Mean",
+      "information_gain": 0.19145
+    },
+    {
+      "rank": 39,
+      "feature": "Avg Fwd Segment Size",
+      "information_gain": 0.19145
+    },
+    {
+      "rank": 40,
+      "feature": "act_data_pkt_fwd",
+      "information_gain": 0.188933
+    },
+    {
+      "rank": 41,
+      "feature": "Fwd IAT Std",
+      "information_gain": 0.172234
+    },
+    {
+      "rank": 42,
+      "feature": "Fwd IAT Min",
+      "information_gain": 0.166451
+    },
+    {
+      "rank": 43,
+      "feature": "Bwd IAT Max",
+      "information_gain": 0.156242
+    },
+    {
+      "rank": 44,
+      "feature": "Bwd IAT Mean",
+      "information_gain": 0.154766
+    },
+    {
+      "rank": 45,
+      "feature": "Bwd IAT Total",
+      "information_gain": 0.153468
+    },
+    {
+      "rank": 46,
+      "feature": "Active Min",
+      "information_gain": 0.152688
+    },
+    {
+      "rank": 47,
+      "feature": "Active Max",
+      "information_gain": 0.150024
+    },
+    {
+      "rank": 48,
+      "feature": "Active Mean",
+      "information_gain": 0.149371
+    },
+    {
+      "rank": 49,
+      "feature": "Idle Max",
+      "information_gain": 0.144346
+    },
+    {
+      "rank": 50,
+      "feature": "Idle Mean",
+      "information_gain": 0.143965
+    },
+    {
+      "rank": 51,
+      "feature": "Flow IAT Min",
+      "information_gain": 0.136445
+    },
+    {
+      "rank": 52,
+      "feature": "Idle Min",
+      "information_gain": 0.135828
+    },
+    {
+      "rank": 53,
+      "feature": "Bwd IAT Min",
+      "information_gain": 0.108225
+    },
+    {
+      "rank": 54,
+      "feature": "Fwd Packet Length Std",
+      "information_gain": 0.106116
+    },
+    {
+      "rank": 55,
+      "feature": "PSH Flag Count",
+      "information_gain": 0.102987
+    },
+    {
+      "rank": 56,
+      "feature": "Bwd IAT Std",
+      "information_gain": 0.079722
+    },
+    {
+      "rank": 57,
+      "feature": "Down/Up Ratio",
+      "information_gain": 0.075291
+    },
+    {
+      "rank": 58,
+      "feature": "ACK Flag Count",
+      "information_gain": 0.052193
+    },
+    {
+      "rank": 59,
+      "feature": "FIN Flag Count",
+      "information_gain": 0.045026
+    },
+    {
+      "rank": 60,
+      "feature": "URG Flag Count",
+      "information_gain": 0.026157
+    },
+    {
+      "rank": 61,
+      "feature": "Idle Std",
+      "information_gain": 0.013004
+    },
+    {
+      "rank": 62,
+      "feature": "min_seg_size_forward",
+      "information_gain": 0.012189
+    },
+    {
+      "rank": 63,
+      "feature": "Fwd PSH Flags",
+      "information_gain": 0.010853
+    },
+    {
+      "rank": 64,
+      "feature": "SYN Flag Count",
+      "information_gain": 0.010853
+    },
+    {
+      "rank": 65,
+      "feature": "Active Std",
+      "information_gain": 0.001006
+    },
+    {
+      "rank": 66,
+      "feature": "RST Flag Count",
+      "information_gain": 8e-05
+    },
+    {
+      "rank": 67,
+      "feature": "ECE Flag Count",
+      "information_gain": 8e-05
+    },
+    {
+      "rank": 68,
+      "feature": "Fwd URG Flags",
+      "information_gain": 2.5e-05
+    },
+    {
+      "rank": 69,
+      "feature": "CWE Flag Count",
+      "information_gain": 2.5e-05
+    },
+    {
+      "rank": 70,
+      "feature": "Bwd PSH Flags",
+      "information_gain": 0.0
+    },
+    {
+      "rank": 71,
+      "feature": "Bwd URG Flags",
+      "information_gain": 0.0
+    },
+    {
+      "rank": 72,
+      "feature": "Fwd Avg Bytes/Bulk",
+      "information_gain": 0.0
+    },
+    {
+      "rank": 73,
+      "feature": "Fwd Avg Packets/Bulk",
+      "information_gain": 0.0
+    },
+    {
+      "rank": 74,
+      "feature": "Fwd Avg Bulk Rate",
+      "information_gain": 0.0
+    },
+    {
+      "rank": 75,
+      "feature": "Bwd Avg Bytes/Bulk",
+      "information_gain": 0.0
+    },
+    {
+      "rank": 76,
+      "feature": "Bwd Avg Packets/Bulk",
+      "information_gain": 0.0
+    },
+    {
+      "rank": 77,
+      "feature": "Bwd Avg Bulk Rate",
+      "information_gain": 0.0
+    }
+  ]
+}

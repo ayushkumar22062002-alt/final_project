@@ -1,0 +1,98 @@
+{
+  "variance_threshold": 0.95,
+  "n_components": 13,
+  "total_explained_variance_pct": 95.0826,
+  "components": [
+    {
+      "component": "PC1",
+      "eigenvalue": 7.426134,
+      "variance_ratio": 0.341746,
+      "variance_pct": 34.1746,
+      "cumulative_variance_pct": 34.1746
+    },
+    {
+      "component": "PC2",
+      "eigenvalue": 3.286824,
+      "variance_ratio": 0.151257,
+      "variance_pct": 15.1257,
+      "cumulative_variance_pct": 49.3003
+    },
+    {
+      "component": "PC3",
+      "eigenvalue": 1.91175,
+      "variance_ratio": 0.087977,
+      "variance_pct": 8.7977,
+      "cumulative_variance_pct": 58.0981
+    },
+    {
+      "component": "PC4",
+      "eigenvalue": 1.751667,
+      "variance_ratio": 0.080611,
+      "variance_pct": 8.0611,
+      "cumulative_variance_pct": 66.1591
+    },
+    {
+      "component": "PC5",
+      "eigenvalue": 1.124386,
+      "variance_ratio": 0.051744,
+      "variance_pct": 5.1744,
+      "cumulative_variance_pct": 71.3335
+    },
+    {
+      "component": "PC6",
+      "eigenvalue": 1.000949,
+      "variance_ratio": 0.046063,
+      "variance_pct": 4.6063,
+      "cumulative_variance_pct": 75.9398
+    },
+    {
+      "component": "PC7",
+      "eigenvalue": 0.9996,
+      "variance_ratio": 0.046001,
+      "variance_pct": 4.6001,
+      "cumulative_variance_pct": 80.5399
+    },
+    {
+      "component": "PC8",
+      "eigenvalue": 0.783448,
+      "variance_ratio": 0.036054,
+      "variance_pct": 3.6054,
+      "cumulative_variance_pct": 84.1453
+    },
+    {
+      "component": "PC9",
+      "eigenvalue": 0.661546,
+      "variance_ratio": 0.030444,
+      "variance_pct": 3.0444,
+      "cumulative_variance_pct": 87.1897
+    },
+    {
+      "component": "PC10",
+      "eigenvalue": 0.496789,
+      "variance_ratio": 0.022862,
+      "variance_pct": 2.2862,
+      "cumulative_variance_pct": 89.4758
+    },
+    {
+      "component": "PC11",
+      "eigenvalue": 0.450079,
+      "variance_ratio": 0.020712,
+      "variance_pct": 2.0712,
+      "cumulative_variance_pct": 91.5471
+    },
+    {
+      "component": "PC12",
+      "eigenvalue": 0.436092,
+      "variance_ratio": 0.020069,
+      "variance_pct": 2.0069,
+      "cumulative_variance_pct": 93.5539
+    },
+    {
+      "component": "PC13",
+      "eigenvalue": 0.332182,
+      "variance_ratio": 0.015287,
+      "variance_pct": 1.5287,
+      "cumulative_variance_pct": 95.0826
+    }
+  ]
+}
